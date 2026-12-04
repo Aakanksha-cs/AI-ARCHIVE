@@ -1,0 +1,42 @@
+
+<div
+  class="ticky-stage"
+  [class.dragging]="isDragging()"
+  [class.sneaking]="isSneaking()"
+  [style.left.px]="x()"
+  [style.top.px]="y()"
+>
+  @if (showMessage()) {
+    <div class="ticky-bubble" aria-live="polite">
+      <div class="ticky-bubble-heading">
+        <span>TICKY // 001</span>
+        <span class="ticky-status"></span>
+      </div>
+
+      <p>{{ message() }}</p>
+      <span class="ticky-bubble-tail"></span>
+    </div>
+  }
+
+  <button
+    type="button"
+    class="ticky-character"
+    (pointerdown)="startDrag($event)"
+    (click)="nextLine()"
+    aria-label="Drag Ticky anywhere or click to talk"
+    title="Ticky is up to something..."
+  >
+    <span class="ticky-aura"></span>
+    <span class="ticky-ring"></span>
+
+    <img
+      src="/images/ticky.png"
+      alt="Ticky, the CHRONOS timekeeper"
+      draggable="false"
+    />
+
+    <span class="ticky-sparkle sparkle-one">✦</span>
+    <span class="ticky-sparkle sparkle-two">✧</span>
+    <span class="ticky-indicator"></span>
+  </button>
+</div>

@@ -1,1 +1,66 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Barlow", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-chronos-bg: #171713;
+  --color-chronos-gold: #C68B45;
+  --color-chronos-ivory: #E8D6B5;
+}
+
+/* CHRONOS — GLOBAL TYPOGRAPHY */
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Readable body text */
+p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* Comfortable heading hierarchy */
+h1 {
+  line-height: 1.05;
+}
+
+h2, h3 {
+  line-height: 1.15;
+}
+
+h4, h5, h6 {
+  line-height: 1.3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+}
+@layer components {
+  .chronos-body {
+    @apply text-base leading-8 text-[#D8C6A3]/75 sm:text-lg;
+  }
+}

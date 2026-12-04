@@ -1,342 +1,3243 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<main class="min-h-screen bg-[#10110F] text-[#E9E1D2]">
 
+
+<!-- CHRONOS TEMPORAL CONTROL DEVICE -->
+
+@if (showControlDevice) {
+
+  <div
+    class="temporal-dial fixed right-5 top-1/2 z-50 h-52 w-52 -translate-y-1/2 max-sm:right-3 max-sm:top-auto max-sm:bottom-4 max-sm:h-40 max-sm:w-40 max-sm:translate-y-0"
+    aria-label="Chapter navigation"
+  >
+
+    <!-- OUTER MECHANICAL RING -->
+    <div
+      class="absolute inset-0 rounded-full border border-[#D9A653]/40 transition-transform duration-1000 ease-in-out"
+      [style.transform]="'rotate(' + (activeChapter * -40) + 'deg)'"
+    >
+      <div class="absolute inset-2 rounded-full border border-dashed border-[#D9A653]/30"></div>
+      <div class="absolute inset-5 rounded-full border-[3px] border-[#8C6332]/50"></div>
+    </div>
+
+    <!-- INNER RING -->
+    <div class="absolute inset-8 rounded-full border border-[#D9A653]/25 shadow-[0_0_25px_rgba(217,166,83,0.08)] max-sm:inset-6"></div>
+
+    <!-- CHAPTER POINTS -->
+    @for (chapter of chapters; track chapter.id; let i = $index) {
+      <button
+        type="button"
+        class="absolute left-1/2 top-1/2 z-20 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border font-mono text-[9px] font-bold transition-all duration-500 hover:scale-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D9A653] max-sm:h-7 max-sm:w-7"
+        [style.transform]="'translate(-50%, -50%) rotate(' + chapter.angle + 'deg) translateY(var(--dial-radius)) rotate(' + (-chapter.angle) + 'deg)'"
+        [style.background]="activeChapter === i ? '#D9A653' : '#29241C'"
+        [style.borderColor]="activeChapter === i ? '#F4D18C' : '#80613A'"
+        [style.color]="activeChapter === i ? '#17140F' : '#D8CCB3'"
+        [style.boxShadow]="activeChapter === i ? '0 0 18px rgba(217,166,83,.7)' : 'none'"
+        [title]="chapter.label"
+        [attr.aria-label]="'Go to ' + chapter.label"
+        [attr.aria-current]="activeChapter === i ? 'location' : null"
+        (click)="navigateTo(chapter, i)"
+      >
+        {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}
+      </button>
+    }
+
+    <!-- CENTRAL DISPLAY -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+      <span class="font-mono text-[8px] tracking-[0.25em] text-[#A78A5D] max-sm:text-[6px]">
+        CURRENT RECORD
+      </span>
+
+      <div class="my-2 h-px w-10 bg-[#D9A653]/50"></div>
+
+      <span class="max-w-[100px] px-1 font-mono text-[10px] font-bold tracking-wider text-[#E9C17E] max-sm:max-w-[75px] max-sm:text-[8px]">
+        {{ chapters[activeChapter].label }}
+      </span>
+
+      <span class="mt-2 font-mono text-[8px] text-[#8F806A]">
+        {{ activeChapter + 1 }} / 09
+      </span>
+
+      <span class="mt-1 text-[7px] tracking-[0.2em] text-[#80613A]">
+        AI ARCHIVE
+      </span>
+    </div>
+
+  </div>
+
+}
+
+
+  <!-- ============================================ -->
+  <!-- HERO                                         -->
+  <!-- ============================================ -->
+
+  <section class="relative isolate flex min-h-screen items-center overflow-hidden">
+
+    <app-chronos-scene class="absolute inset-0 -z-10"></app-chronos-scene>
+
+    <div class="absolute inset-0 -z-0 bg-gradient-to-r from-[#10110F]/95 via-[#10110F]/65 to-transparent"></div>
+
+    <!-- Navigation -->
+    <nav class="absolute left-0 right-0 top-0 z-20 flex items-center justify-between gap-4 border-b border-[#D7A65C]/20 px-6 py-5 md:px-16 md:py-6">
+
+      <a class="font-display text-xl font-bold tracking-[0.15em] sm:text-2xl">
+        CHRONOS<span class="text-[#D7A65C]">.</span>
+      </a>
+
+      <span class="font-mono text-[10px] tracking-wider text-[#E9E1D2]/80 sm:text-xs md:text-sm">
+        ● SYSTEM ONLINE
+      </span>
+
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-6 pt-24 md:px-16">
+
+      <p class="mb-6 font-mono text-xs font-semibold tracking-[0.2em] text-[#D7A65C] sm:text-sm">
+        PERSONAL PORTFOLIO · FILE 001
+      </p>
+
+      <h1 class="font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-8xl">
+        EVERY TIMELINE
+        <br />
+        HAS A <span class="text-[#D7A65C]">STORY.</span>
+      </h1>
+
+      <p class="mt-7 max-w-xl text-base leading-7 text-[#E9E1D2]/80 sm:mt-8 sm:text-lg sm:leading-8">
+        Meet a computer engineering student who enjoys
+        programming, exploring new technologies and turning
+        creative ideas into real projects.
+      </p>
+
+      <button
+        (click)="enterArchive()"
+        class="group mt-9 inline-flex min-h-14 items-center gap-8 bg-[#D7A65C] px-6 py-4 text-xs font-bold tracking-widest text-[#10110F] transition duration-300 hover:bg-[#E9E1D2] sm:px-8 sm:text-sm"
+      >
+        EXPLORE MY STORY
+        <span class="transition-transform duration-300 group-hover:translate-x-2">↗</span>
+      </button>
+
+    </div>
+
+    <!-- TVA Monitor -->
+    <aside class="temporal-monitor" aria-label="Portfolio information">
+
+      <div class="monitor-header">
+        <span>CHRONOS // PROFILE SCAN</span>
+        <span class="monitor-live"><i></i> LIVE</span>
+      </div>
+
+      <div class="scanner">
+
+        <div class="scanner-grid"></div>
+        <div class="scanner-ring ring-outer"></div>
+        <div class="scanner-ring ring-middle"></div>
+        <div class="scanner-ring ring-inner"></div>
+        <div class="scanner-sweep"></div>
+
+        <div class="scanner-core">
+          <span>PROFILE</span>
+          <strong>001</strong>
+          <small>UNDER REVIEW</small>
+        </div>
+
+      </div>
+
+      <div class="monitor-divider"></div>
+
+      <div class="monitor-data">
+
+        <div>
+          <span>PROFILE ID</span>
+          <strong>CHR-001</strong>
+        </div>
+
+        <div>
+          <span>CURRENT STATUS</span>
+          <strong class="unstable-text">EXPLORING</strong>
+        </div>
+
+        <div>
+          <span>PROJECTS</span>
+          <strong>IN PROGRESS ↗</strong>
+        </div>
+
+        <div>
+          <span>FUTURE PLANS</span>
+          <strong>IN THE MAKING</strong>
+        </div>
+
+      </div>
+
+      <div class="variance-track">
+        <div class="variance-fill"></div>
+      </div>
+
+      <div class="monitor-warning">
+        <span>!</span>
+        AN INTERESTING STORY FOUND
+      </div>
+
+      <div class="monitor-secret">
+        <span>A NOTE FROM THE ARCHIVE</span>
+        <p>
+          Always learning, trying new things and finding
+          new ways to turn ideas into working projects.
+        </p>
+        <strong>THERE IS MORE TO DISCOVER.</strong>
+      </div>
+
+      <div class="monitor-footer">
+        <span>PROFILE 001</span>
+        <span>STORY STILL DEVELOPING</span>
+      </div>
+
+    </aside>
+
+    <!-- Bottom Information -->
+    <div class="absolute bottom-6 left-6 right-6 z-20 flex flex-wrap justify-between gap-3 font-mono text-[10px] text-[#E9E1D2]/70 sm:text-xs md:left-16 md:right-16">
+
+      <span>WELCOME · VISITOR</span>
+      <span>SCROLL TO EXPLORE ↓</span>
+
+    </div>
+
+  </section>
+
+
+  <!-- ============================================ -->
+  <!-- CHAPTER 00: YOUR ASSIGNMENT                  -->
+  <!-- ============================================ -->
+
+
+
+<section
+  id="recruitment"
+  class="relative isolate flex min-h-screen items-center overflow-hidden bg-[#171713] px-5 py-8 text-[#E8D6B5] sm:px-8 lg:min-h-[100svh] lg:px-12 lg:py-7 xl:px-16"
+>
+  <!-- BACKGROUND GRID -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 opacity-[0.045]"
+    style="background-image: linear-gradient(#C66A32 1px, transparent 1px), linear-gradient(90deg, #C66A32 1px, transparent 1px); background-size: 52px 52px;"
+  ></div>
+
+  <!-- ATMOSPHERE -->
+  <div class="pointer-events-none absolute -right-32 top-0 -z-10 h-[420px] w-[420px] rounded-full border border-[#C66A32]/10"></div>
+  <div class="pointer-events-none absolute -right-16 top-16 -z-10 h-[300px] w-[300px] rounded-full border border-[#C66A32]/10"></div>
+  <div class="pointer-events-none absolute bottom-0 left-0 -z-10 h-72 w-72 rounded-full bg-[#C66A32]/[0.035] blur-3xl"></div>
+
+  <div class="mx-auto w-full max-w-[1440px]">
+
+    <!-- TOP SYSTEM BAR -->
+    <header class="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-[#C66A32]/30 pb-4">
+
+      <div class="flex items-center gap-3">
+        <span class="h-2.5 w-2.5 rounded-full bg-[#E88B45] shadow-[0_0_12px_#E88B45]"></span>
+
+        <span class="font-mono text-xs font-semibold tracking-[0.15em] text-[#E88B45] sm:text-sm">
+          CHRONOS <span class="text-[#D8C6A3]/50">/</span> PERSONNEL DIVISION
+        </span>
+      </div>
+
+      <span class="font-mono text-xs tracking-wider text-[#D8C6A3]/55">
+        ARCHIVE FILE · 001
+      </span>
+
+      <span class="flex items-center gap-2 font-mono text-xs tracking-wider text-[#D8C6A3]/65">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#E88B45]"></span>
+        RECORD DETECTED
+      </span>
+    </header>
+
+    <!-- MAIN COMPOSITION -->
+    <main class="grid items-center gap-9 py-8 md:gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:py-7 xl:gap-16">
+
+      <!-- LEFT: STORY -->
+      <div class="min-w-0">
+
+        <!-- ALERT -->
+        <div class="mb-5 inline-flex items-center gap-3 border border-[#C66A32]/40 bg-[#C66A32]/[0.07] px-3 py-2">
+          <span class="font-mono text-sm font-bold text-[#E88B45]">!</span>
+
+          <span class="font-mono text-xs tracking-[0.12em] text-[#E8B477]">
+            UNUSUAL PERSONNEL RECORD
+          </span>
+        </div>
+
+        <p class="mb-3 font-mono text-xs font-medium tracking-[0.2em] text-[#D88A4B] sm:text-sm">
+          THIS WASN'T IN THE ORIGINAL PLAN.
+        </p>
+
+        <!-- HEADLINE -->
+        <h2 class="font-display text-5xl font-bold leading-[0.94] tracking-tight text-[#E8D6B5] sm:text-6xl xl:text-7xl">
+          ONE FILE.
+          <span class="block text-[#D88A4B]">MANY</span>
+          POSSIBILITIES.
+        </h2>
+
+        <div class="mt-5 h-[2px] w-16 bg-[#C66A32]"></div>
+
+        <!-- HUMAN INTRODUCTION -->
+        <p class="mt-5 max-w-xl text-base leading-7 text-[#E8D6B5]/85 sm:text-lg sm:leading-8">
+          I'm AKSHEETI, a computer engineering student who likes
+          understanding how things work and figuring out how to make
+          them better.
+        </p>
+
+        <p class="mt-3 max-w-xl text-base leading-7 text-[#D8C6A3]/65 sm:text-lg sm:leading-8">
+          From experimenting with new technologies to building
+          applications from scratch, I enjoy the process of turning
+          an interesting idea into something real. And I'm usually
+          curious about what I could try next.
+        </p>
+
+        <!-- PERSONAL NOTE -->
+        <div class="mt-5 flex max-w-xl items-center gap-3 border-l-2 border-[#C66A32] bg-[#C66A32]/[0.055] px-4 py-3">
+          <span class="font-mono text-xs font-bold tracking-wider text-[#E88B45]">
+            NOTE
+          </span>
+
+          <p class="text-sm leading-6 text-[#D8C6A3]/75">
+            Usually starts with a "what if?".
+          </p>
+        </div>
+
+        <!-- CTA -->
+        <button
+          data-temporal="OPEN FILE"
+          (click)="acceptAssignment()"
+          class="group relative mt-6 flex min-h-[58px] w-full max-w-[340px] items-center justify-between overflow-hidden border border-[#D88A4B] bg-[#D88A4B] px-5 py-3.5 text-left text-[#17130F] transition-all duration-300 hover:border-[#E8D6B5] hover:bg-[#E8D6B5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E88B45] sm:px-6"
+        >
+          <span class="relative z-10">
+            <span class="block font-mono text-xs font-bold tracking-[0.13em]">
+              OPEN PERSONNEL FILE
+            </span>
+
+            <span class="mt-1 block font-mono text-[11px] opacity-70">
+              ACCESS RECORD 001
+            </span>
+          </span>
+
+          <span class="relative z-10 text-2xl transition-transform duration-300 group-hover:translate-x-2">
+            ↗
+          </span>
+
+          <span class="absolute inset-0 -translate-x-full bg-[#E8D6B5] transition-transform duration-500 group-hover:translate-x-0"></span>
+        </button>
+
+        <p class="mt-3 font-mono text-[11px] tracking-wider text-[#D8C6A3]/40">
+          CHRONOS NOTICE · FURTHER DETAILS INSIDE
+        </p>
+      </div>
+
+      <!-- RIGHT: PERSONNEL DOSSIER -->
+      <div class="relative mx-auto w-full min-w-0 max-w-[590px] lg:ml-auto">
+
+        <!-- FILE BACKING -->
+        <div class="absolute -inset-2 rotate-[1.2deg] border border-[#C66A32]/30 bg-[#C66A32]/[0.025]"></div>
+
+        <!-- MAIN FILE -->
+        <div class="group relative overflow-hidden border border-[#C66A32]/45 bg-[#211F19] shadow-[0_20px_60px_rgba(0,0,0,0.38)] transition-all duration-500 hover:-translate-y-1 hover:border-[#E88B45]/75 hover:shadow-[0_25px_70px_rgba(198,106,50,0.12)]">
+
+          <!-- DOSSIER HEADER -->
+          <div class="flex items-center justify-between gap-3 border-b border-[#C66A32]/30 bg-[#30271E] px-4 py-3.5 sm:px-5">
+
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.14em] text-[#D8C6A3]/55">
+                CHRONOS · CENTRAL ARCHIVE
+              </p>
+
+              <h3 class="mt-1 font-display text-xl font-bold tracking-wide text-[#E8D6B5] sm:text-2xl">
+                PERSONNEL DOSSIER
+              </h3>
+            </div>
+
+            <div class="shrink-0 border border-[#D88A4B]/50 px-3 py-1.5 text-center">
+              <span class="block font-mono text-[10px] text-[#D8C6A3]/55">FILE</span>
+              <span class="font-display text-2xl font-bold text-[#E88B45]">001</span>
+            </div>
+          </div>
+
+          <!-- DOSSIER CONTENT -->
+          <div class="p-4 sm:p-5">
+
+            <!-- IDENTITY -->
+            <div class="flex items-center gap-4 sm:gap-5">
+
+              <!-- SUBJECT EMBLEM -->
+              <div class="relative flex h-24 w-24 shrink-0 items-center justify-center border border-[#C66A32]/50 bg-[#171713] sm:h-28 sm:w-28">
+
+                <div class="absolute inset-2 border border-dashed border-[#C66A32]/40"></div>
+                <div class="absolute inset-4 rounded-full border border-[#C66A32]/30"></div>
+
+                <div class="relative text-center">
+                  <span class="block font-mono text-[10px] tracking-widest text-[#D8C6A3]/55">
+                    SUBJECT
+                  </span>
+
+                  <span class="block font-display text-4xl font-bold text-[#E88B45]">
+                    A.
+                  </span>
+
+                  <span class="block font-mono text-[10px] text-[#D8C6A3]/55">
+                    001
+                  </span>
+                </div>
+
+                <span class="absolute -right-1 -top-1 h-2.5 w-2.5 bg-[#E88B45]"></span>
+                <span class="absolute -bottom-1 -left-1 h-2.5 w-2.5 bg-[#E88B45]"></span>
+              </div>
+
+              <!-- SUBJECT NAME -->
+              <div class="min-w-0">
+                <p class="font-mono text-xs tracking-[0.13em] text-[#D8C6A3]/55">
+                  IDENTIFIED SUBJECT
+                </p>
+
+                <h4 class="mt-1 break-words font-display text-3xl font-bold tracking-wide text-[#E8D6B5] sm:text-4xl">
+                  AKSHEETI
+                </h4>
+
+                <p class="mt-1 text-sm leading-6 text-[#D8C6A3]/70 sm:text-base">
+                  Computer Engineering Student
+                </p>
+
+                <div class="mt-2 inline-flex items-center gap-2 border border-[#C66A32]/35 px-2.5 py-1.5">
+                  <span class="h-2 w-2 rounded-full bg-[#E88B45]"></span>
+
+                  <span class="font-mono text-[11px] tracking-wider text-[#E8B477]">
+                    UNDER OBSERVATION
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- DIVIDER -->
+            <div class="my-4 flex items-center gap-3">
+              <div class="h-px flex-1 bg-[#C66A32]/30"></div>
+
+              <span class="font-mono text-[11px] tracking-[0.13em] text-[#D8C6A3]/55">
+                SUBJECT DETAILS
+              </span>
+
+              <div class="h-px flex-1 bg-[#C66A32]/30"></div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="border-b border-[#C66A32]/20 pb-3">
+              <p class="font-mono text-xs tracking-[0.13em] text-[#D88A4B]">
+                EDUCATION
+              </p>
+
+              <p class="mt-1.5 text-base font-semibold leading-6 text-[#E8D6B5]">
+                Diploma in Computer Engineering
+              </p>
+
+              <p class="mt-1 text-sm leading-6 text-[#D8C6A3]/65">
+                Completed · Currently pursuing an engineering degree through Direct Second Year admission.
+              </p>
+            </div>
+
+            <!-- INTEREST AND FOCUS -->
+            <div class="grid grid-cols-2 gap-4 border-b border-[#C66A32]/20 py-3">
+
+              <div class="min-w-0">
+                <p class="font-mono text-xs tracking-[0.12em] text-[#D88A4B]">
+                  INTEREST
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold leading-6 text-[#E8D6B5] sm:text-base">
+                  Software Development
+                </p>
+              </div>
+
+              <div class="min-w-0">
+                <p class="font-mono text-xs tracking-[0.12em] text-[#D88A4B]">
+                  CURRENT FOCUS
+                </p>
+
+                <p class="mt-1.5 text-sm font-semibold leading-6 text-[#E8D6B5] sm:text-base">
+                  Learning & Building
+                </p>
+              </div>
+            </div>
+
+            <!-- ACTIVITIES -->
+            <div class="pt-3">
+              <p class="font-mono text-xs tracking-[0.13em] text-[#D88A4B]">
+                KNOWN ACTIVITIES
+              </p>
+
+              <div class="mt-2 flex flex-wrap gap-2">
+                <span class="border border-[#C66A32]/30 bg-[#C66A32]/[0.06] px-3 py-1.5 font-mono text-xs text-[#D8C6A3]/80">
+                  CODING
+                </span>
+
+                <span class="border border-[#C66A32]/30 bg-[#C66A32]/[0.06] px-3 py-1.5 font-mono text-xs text-[#D8C6A3]/80">
+                  EXPLORING
+                </span>
+
+                <span class="border border-[#C66A32]/30 bg-[#C66A32]/[0.06] px-3 py-1.5 font-mono text-xs text-[#D8C6A3]/80">
+                  BUILDING
+                </span>
+              </div>
+            </div>
+
+            <!-- CLEARANCE -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border border-[#C66A32]/30 bg-[#171713]/70 px-3 py-2.5">
+
+              <div>
+                <p class="font-mono text-[11px] tracking-wider text-[#D8C6A3]/50">
+                  TEMPORAL CLEARANCE
+                </p>
+
+                <p class="mt-0.5 font-mono text-sm font-bold tracking-widest text-[#E88B45]">
+                  IN REVIEW
+                </p>
+              </div>
+
+              <div class="flex gap-1.5">
+                <span class="h-5 w-2 bg-[#E88B45]"></span>
+                <span class="h-5 w-2 bg-[#E88B45]"></span>
+                <span class="h-5 w-2 bg-[#E88B45]/40"></span>
+                <span class="h-5 w-2 bg-[#E88B45]/15"></span>
+                <span class="h-5 w-2 bg-[#E88B45]/15"></span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FILE FOOTER -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#C66A32]/25 bg-[#171713] px-4 py-3 font-mono text-[11px] tracking-wider text-[#D8C6A3]/45 sm:px-5">
+            <span>CHR / 001 / AAK</span>
+            <span>PERSONNEL DIVISION</span>
+          </div>
+        </div>
+
+        <!-- SIDE MARKER -->
+        <div class="absolute -right-1 top-1/4 hidden h-20 w-1.5 bg-[#C66A32]/70 sm:block"></div>
+
+      </div>
+    </main>
+
+    <!-- BOTTOM STATUS -->
+    <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-[#C66A32]/30 pt-4">
+
+      <span class="font-mono text-[11px] tracking-wider text-[#D8C6A3]/45">
+        CHRONOS · PERSONNEL DIVISION
+      </span>
+
+      <span class="font-mono text-[11px] tracking-wider text-[#D8C6A3]/45">
+        INVESTIGATION FILE · 001
+      </span>
+
+      <span class="font-mono text-xs tracking-wider text-[#E88B45]">
+        NEXT RECORD AWAITS ↓
+      </span>
+    </footer>
+
+  </div>
+</section>
+
+<!-- TVA TEMPAD CURSOR -->
+<div
+  class="temporal-field"
+  [class.temporal-impact]="temporalImpact"
+  aria-hidden="true"
+></div>
+  <!-- ============================================ -->
+  <!-- CHAPTER 01: ABOUT ME                         -->
+  <!-- ============================================ -->
+
+
+
+<section
+  id="origin"
+  class="origin-theater relative isolate overflow-hidden bg-[#100E0B] text-[#E8DDC8]"
+>
+  <!-- THEATER ATMOSPHERE -->
+  <div class="theater-grain" aria-hidden="true"></div>
+  <div class="theater-spotlight" aria-hidden="true"></div>
+  <div class="theater-grid" aria-hidden="true"></div>
+
+  <!-- TOP STATUS -->
+  <div class="relative z-20 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 font-mono text-[9px] tracking-[0.2em] text-[#D9A653] sm:px-8 sm:text-[10px] md:px-16">
+    <span>CHRONOS PRESENTS</span>
+    <span>THE PERSONNEL CHRONICLE</span>
+    <span class="flex items-center gap-2">
+      <span class="h-2 w-2 animate-pulse rounded-full bg-[#D9A653]"></span>
+      LIVE RECORD
+    </span>
+  </div>
+
+  <!-- =================================================
+       SCENE 01 · THE THEATER OPENS
+  ================================================== -->
+
+<!-- ACT I : CLASSIFIED PERSONNEL FILE -->
+
+<!-- =====================================================
+     ACT I — THE TIME THEATRE
+     FULL-WIDTH CINEMATIC PORTFOLIO SECTION
+====================================================== -->
+
+<section
+  class="time-theatre relative isolate mx-auto min-h-screen max-w-[1600px] overflow-hidden bg-[#100e0b] text-[#E9E1D2]"
+>
+
+  <!-- ATMOSPHERE -->
+  <div class="pointer-events-none absolute inset-0 opacity-[0.08]"
+       style="background-image: radial-gradient(#D9A653 0.8px, transparent 0.8px); background-size: 20px 20px;">
+  </div>
+
+  <div class="pointer-events-none absolute inset-0"
+       style="background: radial-gradient(ellipse at 50% 42%, rgba(217,166,83,0.13), transparent 55%);">
+  </div>
+
+  <!-- TOP MARQUEE -->
+  <div class="relative z-30 flex flex-wrap items-center justify-between gap-4 border-b border-[#D9A653]/20 px-5 py-5 sm:px-10 md:px-16">
+
+    <div class="flex items-center gap-3">
+      <span class="flex h-8 w-8 items-center justify-center border border-[#D9A653]/60 font-serif text-lg text-[#D9A653]">T</span>
+
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.25em] text-[#D9A653]">TVA PRESENTS</p>
+        <p class="mt-1 font-mono text-[8px] tracking-[0.2em] text-white/35">TEMPORAL THEATRE DIVISION</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 font-mono text-[9px] tracking-widest text-white/45">
+      <span class="h-2 w-2 animate-pulse rounded-full bg-[#D9A653]"></span>
+      LIVE PERFORMANCE · 001
+    </div>
+
+  </div>
+
+
+  <!-- THEATRE TITLE -->
+  <div class="relative z-10 px-5 pb-5 pt-14 text-center sm:pt-20">
+
+    <p class="mb-4 font-mono text-[9px] tracking-[0.4em] text-[#D9A653] sm:text-[10px]">
+      AN ORIGINAL TVA PRODUCTION
+    </p>
+
+    <h2 class="font-display text-4xl font-bold tracking-[0.08em] sm:text-5xl md:text-7xl">
+      THE TIME <span class="text-[#D9A653]">THEATRE.</span>
+    </h2>
+
+    <p class="mt-4 text-sm tracking-wide text-white/40">
+      One subject. Three chapters. An ongoing story.
+    </p>
+
+  </div>
+
+
+  <!-- MAIN STAGE -->
+  <div class="relative z-10 mx-auto mt-8 w-full max-w-[1200px] px-4 pb-16 sm:px-8">
+
+    <div class="theatre-stage relative isolate min-h-[570px] overflow-hidden border-x border-t border-[#D9A653]/25 sm:min-h-[650px]">
+
+      <!-- BACK WALL -->
+      <div class="absolute inset-0 bg-[#19130e]"></div>
+
+      <!-- ARCHITECTURE -->
+      <div class="theatre-arch pointer-events-none absolute inset-x-[8%] top-5 bottom-0 rounded-t-[50%] border border-[#D9A653]/15"></div>
+      <div class="theatre-arch pointer-events-none absolute inset-x-[14%] top-12 bottom-0 rounded-t-[50%] border border-[#D9A653]/10"></div>
+
+      <!-- GIANT CLOCKWORK -->
+      <div class="theatre-clock pointer-events-none absolute left-1/2 top-[39%]">
+
+        <div class="clock-ring clock-outer"></div>
+        <div class="clock-ring clock-middle"></div>
+        <div class="clock-ring clock-inner"></div>
+
+        <div class="clock-center">✳</div>
+
+        <span class="clock-number n1">XII</span>
+        <span class="clock-number n2">III</span>
+        <span class="clock-number n3">VI</span>
+        <span class="clock-number n4">IX</span>
+
+      </div>
+
+
+      <!-- SPOTLIGHT -->
+      <div class="theatre-spotlight pointer-events-none absolute left-1/2 top-0"></div>
+
+
+      <!-- SIDE CURTAINS -->
+      <div class="theatre-curtain curtain-left pointer-events-none absolute inset-y-0 left-0 z-20 w-[14%]"></div>
+      <div class="theatre-curtain curtain-right pointer-events-none absolute inset-y-0 right-0 z-20 w-[14%]"></div>
+
+
+      <!-- STAGE CONTENT -->
+      <div class="relative z-10 flex min-h-[570px] flex-col items-center justify-center px-5 pb-20 pt-16 text-center sm:min-h-[650px]">
+
+        <!-- ANNOUNCEMENT -->
+        <p class="stage-announcement mb-8 font-mono text-[9px] tracking-[0.35em] text-[#D9A653] sm:text-[10px]">
+          LADIES AND GENTLEMEN...
+        </p>
+
+        <!-- MAIN NAME -->
+        <div class="stage-name relative">
+
+          <p class="mb-3 font-mono text-[9px] tracking-[0.3em] text-white/35">
+            TONIGHT'S FEATURED SUBJECT
+          </p>
+
+          <h3 class="font-display text-6xl font-bold leading-none tracking-tight text-[#E9E1D2] sm:text-8xl md:text-[120px]">
+            AKSHEETI<span class="text-[#D9A653]">.</span>
+          </h3>
+
+          <div class="mx-auto mt-6 h-px w-32 bg-gradient-to-r from-transparent via-[#D9A653] to-transparent"></div>
+
+          <p class="mt-5 font-serif text-lg italic text-[#D9A653]/80 sm:text-2xl">
+            An unexpected story in progress.
+          </p>
+
+        </div>
+
+
+        <!-- THREE INTERACTIVE PROPS -->
+        <div class="mt-16 grid w-full max-w-[720px] grid-cols-3 gap-3 sm:gap-8">
+
+          <!-- PROP 1 -->
+          <button
+            type="button"
+            (click)="theatreScene = 'origin'"
+            [class.prop-active]="theatreScene === 'origin'"
+            class="theatre-prop group flex flex-col items-center gap-3 border border-[#D9A653]/20 bg-[#211a12]/70 p-3 transition-all duration-500 hover:-translate-y-3 hover:border-[#D9A653] sm:p-6"
+          >
+            <span class="prop-object prop-scroll text-4xl text-[#D9A653] sm:text-6xl">▤</span>
+            <span class="font-mono text-[8px] tracking-widest text-[#D9A653] sm:text-[10px]">01 · ORIGIN</span>
+            <span class="text-[10px] text-white/60 sm:text-xs">The beginning</span>
+          </button>
+
+
+          <!-- PROP 2 -->
+          <button
+            type="button"
+            (click)="theatreScene = 'engineering'"
+            [class.prop-active]="theatreScene === 'engineering'"
+            class="theatre-prop group flex flex-col items-center gap-3 border border-[#D9A653]/20 bg-[#211a12]/70 p-3 transition-all duration-500 hover:-translate-y-3 hover:border-[#D9A653] sm:p-6"
+          >
+            <span class="prop-object prop-machine text-4xl text-[#D9A653] sm:text-6xl">⌘</span>
+            <span class="font-mono text-[8px] tracking-widest text-[#D9A653] sm:text-[10px]">02 · EVOLUTION</span>
+            <span class="text-[10px] text-white/60 sm:text-xs">The next chapter</span>
+          </button>
+
+
+          <!-- PROP 3 -->
+          <button
+            type="button"
+            (click)="theatreScene = 'creations'"
+            [class.prop-active]="theatreScene === 'creations'"
+            class="theatre-prop group flex flex-col items-center gap-3 border border-[#D9A653]/20 bg-[#211a12]/70 p-3 transition-all duration-500 hover:-translate-y-3 hover:border-[#D9A653] sm:p-6"
+          >
+            <span class="prop-object prop-star text-4xl text-[#D9A653] sm:text-6xl">✳</span>
+            <span class="font-mono text-[8px] tracking-widest text-[#D9A653] sm:text-[10px]">03 · CREATION</span>
+            <span class="text-[10px] text-white/60 sm:text-xs">The experiments</span>
+          </button>
+
+        </div>
+
+
+        <!-- SCENE DESCRIPTION -->
+        <div class="scene-display mt-9 w-full max-w-[720px] border-t border-[#D9A653]/20 pt-7">
+
+          <p class="font-mono text-[9px] tracking-[0.25em] text-[#D9A653]">
+            {{ theatreScene === 'origin' ? 'SCENE 01 / THE BEGINNING' :
+               theatreScene === 'engineering' ? 'SCENE 02 / THE CONTINUATION' :
+               'SCENE 03 / THE CREATION ROOM' }}
+          </p>
+
+          <h4 class="mt-3 font-display text-xl font-bold tracking-wide text-[#E9E1D2] sm:text-3xl">
+            {{ theatreScene === 'origin' ? 'EVERY STORY STARTS SOMEWHERE.' :
+               theatreScene === 'engineering' ? 'THE STORY DIDN’T STOP THERE.' :
+               'IDEAS ARE BETTER WHEN THEY EXIST.' }}
+          </h4>
+
+          <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
+            {{ theatreScene === 'origin'
+              ? 'My journey began with a Diploma in Computer Engineering. It introduced me to programming, problem-solving and the world of technology.'
+              : theatreScene === 'engineering'
+              ? 'After completing my diploma, I continued into an engineering degree through Direct Second Year admission. A new chapter, bigger challenges and more to discover.'
+              : 'From experimenting with code to building real projects, I enjoy turning curious ideas into something people can actually use.' }}
+          </p>
+
+        </div>
+
+
+        <!-- STAGE FOOTER -->
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+
+          <button
+            type="button"
+            (click)="continueStory()"
+            class="group inline-flex items-center gap-5 bg-[#D9A653] px-7 py-4 font-mono text-[9px] font-bold tracking-[0.18em] text-[#17130F] transition-all duration-300 hover:bg-[#E9E1D2]"
+          >
+            ENTER THE NEXT ACT
+            <span class="text-lg transition-transform duration-300 group-hover:translate-x-2">↗</span>
+          </button>
+
+          <span class="font-mono text-[8px] tracking-widest text-white/30">
+            THE STORY IS STILL UNFOLDING
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- STAGE FLOOR -->
+      <div class="stage-floor pointer-events-none absolute inset-x-0 bottom-0 h-12"></div>
+
+    </div>
+
+
+    <!-- THEATRE SIGNAGE -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#D9A653]/20 py-5">
+
+      <span class="font-mono text-[9px] tracking-[0.2em] text-white/35">
+        TVA · THEATRE NO. 001
+      </span>
+
+      <span class="font-mono text-[9px] tracking-[0.2em] text-[#D9A653]/60">
+        ACT I — THE TIME THEATRE
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SECTION ANIMATIONS -->
 <style>
-  :host {
-    --bright-blue: oklch(51.01% 0.274 263.83);
-    --electric-violet: oklch(53.18% 0.28 296.97);
-    --french-violet: oklch(47.66% 0.246 305.88);
-    --vivid-pink: oklch(69.02% 0.277 332.77);
-    --hot-red: oklch(61.42% 0.238 15.34);
-    --orange-red: oklch(63.32% 0.24 31.68);
 
-    --gray-900: oklch(19.37% 0.006 300.98);
-    --gray-700: oklch(36.98% 0.014 302.71);
-    --gray-400: oklch(70.9% 0.015 304.04);
+.time-theatre {
+  --gold: #D9A653;
+  --cream: #E9E1D2;
+}
 
-    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
-      180deg,
-      var(--orange-red) 0%,
-      var(--vivid-pink) 50%,
-      var(--electric-violet) 100%
-    );
+.theatre-arch {
+  box-shadow: inset 0 0 60px rgba(217,166,83,.04);
+}
 
-    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+.theatre-clock {
+  width: min(65vw, 470px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: .5;
+}
+
+.clock-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(217,166,83,.22);
+}
+
+.clock-outer {
+  border-style: dashed;
+  animation: theatre-spin 50s linear infinite;
+}
+
+.clock-middle {
+  inset: 12%;
+  border-width: 2px;
+  border-color: rgba(217,166,83,.25);
+  animation: theatre-spin-reverse 35s linear infinite;
+}
+
+.clock-inner {
+  inset: 25%;
+  border-style: dotted;
+  animation: theatre-spin 25s linear infinite;
+}
+
+.clock-center {
+  position: absolute;
+  inset: 42%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(217,166,83,.4);
+  color: var(--gold);
+  font-size: 35px;
+  animation: theatre-pulse 4s ease-in-out infinite;
+}
+
+.clock-number {
+  position: absolute;
+  color: rgba(217,166,83,.55);
+  font-family: serif;
+  font-size: 11px;
+}
+
+.n1 { top: 2%; left: 48%; }
+.n2 { top: 48%; right: 2%; }
+.n3 { bottom: 2%; left: 48%; }
+.n4 { top: 48%; left: 2%; }
+
+.theatre-spotlight {
+  width: 75%;
+  height: 650px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(217,166,83,.17),
+    rgba(217,166,83,.055) 55%,
+    transparent
+  );
+  clip-path: polygon(39% 0,61% 0,100% 100%,0 100%);
+  filter: blur(12px);
+  animation: spotlight-breathe 6s ease-in-out infinite;
+}
+
+.theatre-curtain {
+  background:
+    repeating-linear-gradient(
       90deg,
-      var(--orange-red) 0%,
-      var(--vivid-pink) 50%,
-      var(--electric-violet) 100%
+      #351d12 0px,
+      #4a2918 13px,
+      #24140e 26px,
+      #4b2918 40px
     );
+  box-shadow: inset -12px 0 25px rgba(0,0,0,.5);
+  animation: curtain-reveal 2s cubic-bezier(.7,0,.2,1) forwards;
+}
 
-    --pill-accent: var(--bright-blue);
+.curtain-right {
+  box-shadow: inset 12px 0 25px rgba(0,0,0,.5);
+  animation-name: curtain-reveal-right;
+}
 
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
-    box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+.theatre-prop {
+  position: relative;
+  min-width: 0;
+  backdrop-filter: blur(5px);
+}
+
+.theatre-prop.prop-active {
+  border-color: var(--gold);
+  background: rgba(217,166,83,.12);
+  box-shadow: 0 0 30px rgba(217,166,83,.12);
+  transform: translateY(-8px);
+}
+
+.prop-object {
+  display: inline-block;
+  filter: drop-shadow(0 0 12px rgba(217,166,83,.3));
+}
+
+.prop-scroll { animation: prop-float 4s ease-in-out infinite; }
+.prop-machine { animation: prop-rotate 12s linear infinite; }
+.prop-star { animation: prop-float 3s ease-in-out infinite reverse; }
+
+.stage-name {
+  animation: name-arrive 1.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.stage-announcement {
+  animation: announcement-arrive 1s ease both;
+}
+
+.scene-display {
+  animation: scene-arrive .5s ease both;
+}
+
+.stage-floor {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(217,166,83,.12)
+  );
+  border-top: 1px solid rgba(217,166,83,.25);
+}
+
+@keyframes theatre-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes theatre-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes theatre-pulse {
+  0%,100% { transform: scale(.9); opacity: .65; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes spotlight-breathe {
+  0%,100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@keyframes curtain-reveal {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes curtain-reveal-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes prop-float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes prop-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes name-arrive {
+  from { opacity: 0; transform: translateY(35px) scale(.94); filter: blur(12px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes announcement-arrive {
+  from { opacity: 0; letter-spacing: .7em; }
+  to { opacity: 1; letter-spacing: .35em; }
+}
+
+@keyframes scene-arrive {
+  from { opacity: .3; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .theatre-clock {
+    width: 85vw;
   }
 
-  h1 {
-    font-size: 3.125rem;
-    color: var(--gray-900);
-    font-weight: 500;
-    line-height: 100%;
-    letter-spacing: -0.125rem;
-    margin: 0;
-    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
+  .theatre-spotlight {
+    width: 110%;
+    height: 520px;
   }
 
-  p {
-    margin: 0;
-    color: var(--gray-700);
+  .theatre-curtain {
+    width: 8%;
   }
 
-  main {
-    width: 100%;
-    min-height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem;
-    box-sizing: inherit;
-    position: relative;
+  .theatre-stage {
+    min-height: 680px;
   }
+}
 
-  .angular-logo {
-    max-width: 9.2rem;
+@media (prefers-reduced-motion: reduce) {
+  .theatre-clock *,
+  .theatre-clock,
+  .theatre-spotlight,
+  .theatre-curtain,
+  .stage-name,
+  .stage-announcement,
+  .prop-object {
+    animation: none !important;
   }
+}
 
-  .content {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    max-width: 700px;
-    margin-bottom: 3rem;
-  }
-
-  .content h1 {
-    margin-top: 1.75rem;
-  }
-
-  .content p {
-    margin-top: 1.5rem;
-  }
-
-  .divider {
-    width: 1px;
-    background: var(--red-to-pink-to-purple-vertical-gradient);
-    margin-inline: 0.5rem;
-  }
-
-  .pill-group {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-  }
-
-  .pill {
-    display: flex;
-    align-items: center;
-    --pill-accent: var(--bright-blue);
-    background: color-mix(in srgb, var(--pill-accent) 5%, transparent);
-    color: var(--pill-accent);
-    padding-inline: 0.75rem;
-    padding-block: 0.375rem;
-    border-radius: 2.75rem;
-    border: 0;
-    transition: background 0.3s ease;
-    font-family: var(--inter-font);
-    font-size: 0.875rem;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 1.4rem;
-    letter-spacing: -0.00875rem;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .pill:hover {
-    background: color-mix(in srgb, var(--pill-accent) 15%, transparent);
-  }
-
-  .pill-group .pill:nth-child(6n + 1) {
-    --pill-accent: var(--bright-blue);
-  }
-  .pill-group .pill:nth-child(6n + 2) {
-    --pill-accent: var(--electric-violet);
-  }
-  .pill-group .pill:nth-child(6n + 3) {
-    --pill-accent: var(--french-violet);
-  }
-
-  .pill-group .pill:nth-child(6n + 4),
-  .pill-group .pill:nth-child(6n + 5),
-  .pill-group .pill:nth-child(6n + 6) {
-    --pill-accent: var(--hot-red);
-  }
-
-  .pill-group svg {
-    margin-inline-start: 0.25rem;
-  }
-
-  .social-links {
-    display: flex;
-    align-items: center;
-    gap: 0.73rem;
-    margin-top: 1.5rem;
-  }
-
-  .social-links path {
-    transition: fill 0.3s ease;
-    fill: var(--gray-400);
-  }
-
-  .social-links a:hover svg path {
-    fill: var(--gray-900);
-  }
-
-  @media screen and (max-width: 650px) {
-    .content {
-      flex-direction: column;
-      width: max-content;
-    }
-
-    .divider {
-      height: 1px;
-      width: 100%;
-      background: var(--red-to-pink-to-purple-horizontal-gradient);
-      margin-block: 1.5rem;
-    }
-  }
 </style>
 
-<main class="main">
-  <div class="content">
-    <div class="left-side">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 982 239"
-        fill="none"
-        class="angular-logo"
-      >
-        <g clip-path="url(#a)">
-          <path
-            fill="url(#b)"
-            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
-          />
-          <path
-            fill="url(#c)"
-            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
-          />
-        </g>
-        <defs>
-          <radialGradient
-            id="c"
-            cx="0"
-            cy="0"
-            r="1"
-            gradientTransform="rotate(118.122 171.182 60.81) scale(205.794)"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="#FF41F8" />
-            <stop offset=".707" stop-color="#FF41F8" stop-opacity=".5" />
-            <stop offset="1" stop-color="#FF41F8" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient
-            id="b"
-            x1="0"
-            x2="982"
-            y1="192"
-            y2="192"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="#F0060B" />
-            <stop offset="0" stop-color="#F0070C" />
-            <stop offset=".526" stop-color="#CC26D5" />
-            <stop offset="1" stop-color="#7702FF" />
-          </linearGradient>
-          <clipPath id="a"><path fill="#fff" d="M0 0h982v239H0z" /></clipPath>
-        </defs>
-      </svg>
-      <h1>Hello, {{ title() }}</h1>
-      <p>Congratulations! Your app is running. 🎉</p>
-    </div>
-    <div class="divider" role="separator" aria-label="Divider"></div>
-    <div class="right-side">
-      <div class="pill-group">
-        @for (item of [
-          { title: 'Explore the Docs', link: 'https://angular.dev' },
-          { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
-          { title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
-          { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
-          { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
-          { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
-        ]; track item.title) {
-          <a
-            class="pill"
-            [href]="item.link"
-            target="_blank"
-            rel="noopener"
-          >
-            <span>{{ item.title }}</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              height="14"
-              viewBox="0 -960 960 960"
-              width="14"
-              fill="currentColor"
-            >
-              <path
-                d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"
-              />
-            </svg>
-          </a>
-        }
+
+<style>
+@keyframes origin-scan {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(235px);
+    opacity: 1;
+  }
+}
+</style>
+
+
+  <!-- =================================================
+       SCENE 02 · PERSONNEL DOSSIER
+  ================================================== -->
+  <div class="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 md:px-16 md:py-32">
+
+    <div class="theater-reveal mb-12 flex flex-wrap items-end justify-between gap-5">
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.3em] text-[#D9A653]">
+          ACT II · THE PERSON BEHIND THE RECORD
+        </p>
+        <h3 class="mt-5 font-display text-4xl font-bold sm:text-5xl md:text-6xl">
+          A CLOSER
+          <span class="text-[#D9A653]">LOOK.</span>
+        </h3>
       </div>
-      <div class="social-links">
-        <a
-          href="https://github.com/angular/angular"
-          aria-label="Github"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="25"
-            height="24"
-            viewBox="0 0 25 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Github"
-          >
-            <path
-              d="M12.3047 0C5.50634 0 0 5.50942 0 12.3047C0 17.7423 3.52529 22.3535 8.41332 23.9787C9.02856 24.0946 9.25414 23.7142 9.25414 23.3871C9.25414 23.0949 9.24389 22.3207 9.23876 21.2953C5.81601 22.0377 5.09414 19.6444 5.09414 19.6444C4.53427 18.2243 3.72524 17.8449 3.72524 17.8449C2.61064 17.082 3.81137 17.0973 3.81137 17.0973C5.04697 17.1835 5.69604 18.3647 5.69604 18.3647C6.79321 20.2463 8.57636 19.7029 9.27978 19.3881C9.39052 18.5924 9.70736 18.0499 10.0591 17.7423C7.32641 17.4347 4.45429 16.3765 4.45429 11.6618C4.45429 10.3185 4.9311 9.22133 5.72065 8.36C5.58222 8.04931 5.16694 6.79833 5.82831 5.10337C5.82831 5.10337 6.85883 4.77319 9.2121 6.36459C10.1965 6.09082 11.2424 5.95546 12.2883 5.94931C13.3342 5.95546 14.3801 6.09082 15.3644 6.36459C17.7023 4.77319 18.7328 5.10337 18.7328 5.10337C19.3942 6.79833 18.9789 8.04931 18.8559 8.36C19.6403 9.22133 20.1171 10.3185 20.1171 11.6618C20.1171 16.3888 17.2409 17.4296 14.5031 17.7321C14.9338 18.1012 15.3337 18.8559 15.3337 20.0084C15.3337 21.6552 15.3183 22.978 15.3183 23.3779C15.3183 23.7009 15.5336 24.0854 16.1642 23.9623C21.0871 22.3484 24.6094 17.7341 24.6094 12.3047C24.6094 5.50942 19.0999 0 12.3047 0Z"
-            />
-          </svg>
-        </a>
-        <a
-          href="https://twitter.com/angular"
-          aria-label="Twitter"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Twitter"
-          >
-            <path
-              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-            />
-          </svg>
-        </a>
-        <a
-          href="https://www.youtube.com/channel/UCbn1OgGei-DV7aSRo_HaAiw"
-          aria-label="Youtube"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="29"
-            height="20"
-            viewBox="0 0 29 20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Youtube"
-          >
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M27.4896 1.52422C27.9301 1.96749 28.2463 2.51866 28.4068 3.12258C29.0004 5.35161 29.0004 10 29.0004 10C29.0004 10 29.0004 14.6484 28.4068 16.8774C28.2463 17.4813 27.9301 18.0325 27.4896 18.4758C27.0492 18.9191 26.5 19.2389 25.8972 19.4032C23.6778 20 14.8068 20 14.8068 20C14.8068 20 5.93586 20 3.71651 19.4032C3.11363 19.2389 2.56449 18.9191 2.12405 18.4758C1.68361 18.0325 1.36732 17.4813 1.20683 16.8774C0.613281 14.6484 0.613281 10 0.613281 10C0.613281 10 0.613281 5.35161 1.20683 3.12258C1.36732 2.51866 1.68361 1.96749 2.12405 1.52422C2.56449 1.08095 3.11363 0.76113 3.71651 0.596774C5.93586 0 14.8068 0 14.8068 0C14.8068 0 23.6778 0 25.8972 0.596774C26.5 0.76113 27.0492 1.08095 27.4896 1.52422ZM19.3229 10L11.9036 5.77905V14.221L19.3229 10Z"
-            />
-          </svg>
-        </a>
+
+      <span class="font-mono text-[9px] tracking-widest text-[#E8DDC8]/35">
+        PERSONNEL FILE · 001-A
+      </span>
+    </div>
+
+    <!-- DOSSIER -->
+    <div class="theater-dossier relative grid overflow-hidden border border-[#D9A653]/30 bg-[#1B1711] lg:grid-cols-[0.34fr_1fr]">
+
+      <!-- DOSSIER SIDEBAR -->
+      <div class="dossier-sidebar relative flex flex-col justify-between border-b border-[#D9A653]/20 p-7 lg:border-b-0 lg:border-r">
+
+        <div>
+          <span class="font-mono text-[9px] tracking-[0.25em] text-[#D9A653]">
+            ARCHIVE INDEX
+          </span>
+
+          <div class="mt-10 flex h-28 w-28 items-center justify-center rounded-full border border-[#D9A653]/40 bg-[#100E0B]">
+            <span class="font-display text-6xl font-bold text-[#D9A653]">A.</span>
+          </div>
+
+          <h4 class="mt-6 font-display text-2xl font-bold">AKSHEETI</h4>
+          <p class="mt-2 font-mono text-[9px] tracking-widest text-[#D9A653]/60">
+            COMPUTER ENGINEERING
+          </p>
+        </div>
+
+        <div class="mt-12 space-y-3 font-mono text-[9px] tracking-widest text-[#E8DDC8]/40">
+          <p>RECORD TYPE · PERSONAL</p>
+          <p>ACCESS · PUBLIC</p>
+          <p class="text-[#D9A653]">FILE STATUS · ACTIVE</p>
+        </div>
+      </div>
+
+      <!-- DOSSIER MAIN CONTENT -->
+      <div class="p-6 sm:p-10 md:p-12">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9A653]/20 pb-5">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-[#D9A653]">
+            PERSONAL INFORMATION
+          </p>
+          <span class="font-mono text-[9px] text-[#E8DDC8]/35">
+            VERIFIED RECORD
+          </span>
+        </div>
+
+        <div class="grid gap-10 pt-8 sm:grid-cols-2">
+
+          <div class="dossier-detail">
+            <span class="font-mono text-[9px] tracking-widest text-[#D9A653]/65">01 · EDUCATION</span>
+            <h4 class="mt-3 font-display text-2xl font-bold">COMPUTER ENGINEERING</h4>
+            <p class="mt-3 text-sm leading-7 text-[#E8DDC8]/55">
+              Diploma completed through MSBTE. Currently pursuing an
+              engineering degree through Direct Second Year admission.
+            </p>
+          </div>
+
+          <div class="dossier-detail">
+            <span class="font-mono text-[9px] tracking-widest text-[#D9A653]/65">02 · CURRENT STATUS</span>
+            <h4 class="mt-3 font-display text-2xl font-bold">STUDENT</h4>
+            <p class="mt-3 text-sm leading-7 text-[#E8DDC8]/55">
+              Continuing my engineering education while exploring
+              technologies and building practical projects.
+            </p>
+          </div>
+
+          <div class="dossier-detail">
+            <span class="font-mono text-[9px] tracking-widest text-[#D9A653]/65">03 · INTERESTS</span>
+            <h4 class="mt-3 font-display text-2xl font-bold">TECHNOLOGY</h4>
+            <p class="mt-3 text-sm leading-7 text-[#E8DDC8]/55">
+              Coding, creative development, learning new tools and
+              understanding how applications work.
+            </p>
+          </div>
+
+          <div class="dossier-detail">
+            <span class="font-mono text-[9px] tracking-widest text-[#D9A653]/65">04 · APPROACH</span>
+            <h4 class="mt-3 font-display text-2xl font-bold">LEARN BY BUILDING</h4>
+            <p class="mt-3 text-sm leading-7 text-[#E8DDC8]/55">
+              I enjoy turning ideas into projects and learning
+              through the challenges that come with creating them.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATION TIMELINE -->
+    <div class="theater-reveal mt-20">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.25em] text-[#D9A653]">
+            ACADEMIC ARCHIVE
+          </p>
+          <h3 class="mt-4 font-display text-3xl font-bold sm:text-4xl">
+            THE EDUCATION RECORD.
+          </h3>
+        </div>
+        <span class="font-mono text-[9px] tracking-widest text-[#E8DDC8]/35">
+          TWO ENTRIES
+        </span>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+
+        <article class="education-scene group relative overflow-hidden border border-[#D9A653]/25 bg-[#1B1711] p-7 transition duration-500 hover:-translate-y-2 hover:border-[#D9A653]/70 sm:p-9">
+          <span class="absolute right-6 top-5 font-display text-7xl font-bold text-[#D9A653]/[0.07]">01</span>
+
+          <p class="font-mono text-[9px] tracking-[0.2em] text-[#D9A653]">
+            PREVIOUS QUALIFICATION
+          </p>
+
+          <h4 class="relative mt-10 font-display text-3xl font-bold">DIPLOMA</h4>
+
+          <p class="mt-3 text-sm text-[#E8DDC8]/55">
+            Computer Engineering · MSBTE
+          </p>
+
+          <div class="mt-8 flex items-center gap-3 border-t border-[#D9A653]/20 pt-5">
+            <span class="h-2 w-2 rounded-full bg-[#D9A653]"></span>
+            <span class="font-mono text-[9px] tracking-widest text-[#D9A653]">COMPLETED</span>
+          </div>
+        </article>
+
+        <article class="education-scene group relative overflow-hidden border border-[#D9A653]/45 bg-[#282015] p-7 transition duration-500 hover:-translate-y-2 hover:border-[#D9A653] sm:p-9">
+          <span class="absolute right-6 top-5 font-display text-7xl font-bold text-[#D9A653]/[0.07]">02</span>
+
+          <p class="font-mono text-[9px] tracking-[0.2em] text-[#D9A653]">
+            CURRENT QUALIFICATION
+          </p>
+
+          <h4 class="relative mt-10 font-display text-3xl font-bold">ENGINEERING DEGREE</h4>
+
+          <p class="mt-3 text-sm text-[#E8DDC8]/55">
+            Computer Engineering · Direct Second Year
+          </p>
+
+          <div class="mt-8 flex items-center gap-3 border-t border-[#D9A653]/20 pt-5">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-[#D9A653]"></span>
+            <span class="font-mono text-[9px] tracking-widest text-[#D9A653]">IN PROGRESS</span>
+          </div>
+        </article>
+
       </div>
     </div>
   </div>
+
+  <!-- =================================================
+       SCENE 03 · THE PERSONAL TIMELINE
+  ================================================== -->
+
+<section id="origin-journey" class="relative overflow-hidden border-y border-[#C66A32]/25 bg-[#151614] px-5 py-24 sm:px-8 md:px-16 md:py-32">
+
+  <!-- ATMOSPHERE -->
+  <div class="pointer-events-none absolute inset-0 opacity-20"
+       style="background-image: linear-gradient(rgba(198,106,50,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(198,106,50,.08) 1px, transparent 1px); background-size: 55px 55px;">
+  </div>
+
+  <div class="pointer-events-none absolute -right-40 top-20 h-[500px] w-[500px] rounded-full border border-[#C66A32]/10"></div>
+  <div class="pointer-events-none absolute -right-20 top-40 h-[300px] w-[300px] rounded-full border border-[#C66A32]/10"></div>
+
+  <div class="relative mx-auto max-w-7xl">
+
+    <!-- HEADER -->
+    <div class="mb-16 flex flex-wrap items-end justify-between gap-8">
+
+      <div>
+        <div class="mb-5 flex items-center gap-3">
+          <span class="h-2 w-2 rounded-full bg-[#E88B45] shadow-[0_0_12px_#E88B45]"></span>
+          <p class="font-mono text-[10px] tracking-[0.3em] text-[#E88B45]">
+            TEMPORAL OBSERVATION · FILE 001
+          </p>
+        </div>
+
+        <h3 class="font-display text-5xl font-bold leading-none text-[#D8C6A3] sm:text-6xl md:text-8xl">
+          THE SACRED
+          <span class="mt-2 block text-[#C66A32]">TIMELINE.</span>
+        </h3>
+      </div>
+
+      <div class="border-l-2 border-[#C66A32] pl-5">
+        <p class="font-mono text-[10px] leading-6 tracking-widest text-[#D8C6A3]/60">
+          SUBJECT: AKSHEETI<br>
+          RECORDS DETECTED: 04<br>
+          TIMELINE STATUS: STABLE
+        </p>
+      </div>
+    </div>
+
+    <!-- TIMELINE DISPLAY -->
+    <div class="relative border border-[#C66A32]/25 bg-[#20211E]/80 p-5 sm:p-9 md:p-12">
+
+      <div class="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-[#C66A32]/20 pb-5">
+        <p class="font-mono text-[10px] tracking-[0.2em] text-[#D8C6A3]/60">
+          PRIME TIMELINE · SUBJECT DEVELOPMENT
+        </p>
+        <p class="font-mono text-[9px] text-[#E88B45]">
+          ● MONITORING ACTIVE
+        </p>
+      </div>
+
+      <!-- TIMELINE EVENTS -->
+      <div class="relative space-y-8">
+
+        <!-- CONNECTING LINE -->
+        <div class="absolute bottom-10 left-[19px] top-10 w-px bg-[#C66A32]/30 md:left-[27px]"></div>
+
+        <!-- EVENT 01 -->
+        <details class="group relative pl-12 md:pl-16" open>
+          <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-5">
+            <div class="flex items-center gap-5">
+              <span class="absolute left-3 h-3 w-3 rounded-full border-2 border-[#E88B45] bg-[#151614] shadow-[0_0_15px_#C66A32] md:left-[21px]"></span>
+              <span class="font-mono text-xs text-[#E88B45]">01 / ORIGIN</span>
+              <span class="font-display text-2xl font-bold text-[#D8C6A3] sm:text-3xl">
+                THE FOUNDATION
+              </span>
+            </div>
+            <span class="font-mono text-[9px] tracking-widest text-[#E88B45] group-open:hidden">OPEN RECORD +</span>
+            <span class="hidden font-mono text-[9px] tracking-widest text-[#E88B45] group-open:block">CLOSE RECORD −</span>
+          </summary>
+
+          <div class="mt-6 border-l border-[#C66A32]/40 pl-5 sm:ml-5 sm:pl-8">
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#E88B45]">PERSONNEL RECORD · 001</p>
+            <h4 class="mt-3 text-xl font-bold text-[#D8C6A3]">FIRST, I LEARNED HOW THINGS WORK.</h4>
+            <p class="mt-4 max-w-2xl text-sm leading-8 text-[#D8C6A3]/65">
+              I started my journey with a Diploma in Computer Engineering.
+              During this time, I built my foundation in programming,
+              computer systems and problem-solving.
+            </p>
+            <span class="mt-5 inline-block border border-[#C66A32]/40 px-3 py-2 font-mono text-[9px] tracking-widest text-[#E88B45]">
+              RECORD VERIFIED
+            </span>
+          </div>
+        </details>
+
+        <!-- EVENT 02 -->
+        <details class="group relative pl-12 md:pl-16">
+          <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-5">
+            <div class="flex items-center gap-5">
+              <span class="absolute left-3 h-3 w-3 rounded-full border-2 border-[#E88B45] bg-[#151614] md:left-[21px]"></span>
+              <span class="font-mono text-xs text-[#E88B45]">02 / EXPLORATION</span>
+              <span class="font-display text-2xl font-bold text-[#D8C6A3] sm:text-3xl">
+                THE EXPLORATION
+              </span>
+            </div>
+            <span class="font-mono text-[9px] tracking-widest text-[#E88B45] group-open:hidden">OPEN RECORD +</span>
+            <span class="hidden font-mono text-[9px] tracking-widest text-[#E88B45] group-open:block">CLOSE RECORD −</span>
+          </summary>
+
+          <div class="mt-6 border-l border-[#C66A32]/40 pl-5 sm:ml-5 sm:pl-8">
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#E88B45]">PERSONNEL RECORD · 002</p>
+            <h4 class="mt-3 text-xl font-bold text-[#D8C6A3]">THEN, I STARTED EXPERIMENTING.</h4>
+            <p class="mt-4 max-w-2xl text-sm leading-8 text-[#D8C6A3]/65">
+              I explored web development, databases and different
+              programming languages. I became interested in
+              understanding how the different parts of an
+              application work together.
+            </p>
+            <span class="mt-5 inline-block border border-[#C66A32]/40 px-3 py-2 font-mono text-[9px] tracking-widest text-[#E88B45]">
+              NEW SKILLS DETECTED
+            </span>
+          </div>
+        </details>
+
+        <!-- EVENT 03 -->
+        <details class="group relative pl-12 md:pl-16">
+          <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-5">
+            <div class="flex items-center gap-5">
+              <span class="absolute left-3 h-3 w-3 rounded-full border-2 border-[#E88B45] bg-[#151614] md:left-[21px]"></span>
+              <span class="font-mono text-xs text-[#E88B45]">03 / TRANSITION</span>
+              <span class="font-display text-2xl font-bold text-[#D8C6A3] sm:text-3xl">
+                THE NEXT CHAPTER
+              </span>
+            </div>
+            <span class="font-mono text-[9px] tracking-widest text-[#E88B45] group-open:hidden">OPEN RECORD +</span>
+            <span class="hidden font-mono text-[9px] tracking-widest text-[#E88B45] group-open:block">CLOSE RECORD −</span>
+          </summary>
+
+          <div class="mt-6 border-l border-[#C66A32]/40 pl-5 sm:ml-5 sm:pl-8">
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#E88B45]">PERSONNEL RECORD · 003</p>
+            <h4 class="mt-3 text-xl font-bold text-[#D8C6A3]">I TOOK THE NEXT STEP.</h4>
+            <p class="mt-4 max-w-2xl text-sm leading-8 text-[#D8C6A3]/65">
+              After completing my diploma, I continued my education
+              by entering the engineering degree programme directly
+              in the second year through Direct Second Year admission.
+            </p>
+            <span class="mt-5 inline-block border border-[#C66A32]/40 px-3 py-2 font-mono text-[9px] tracking-widest text-[#E88B45]">
+              TIMELINE UPDATED
+            </span>
+          </div>
+        </details>
+
+        <!-- EVENT 04 -->
+        <details class="group relative pl-12 md:pl-16">
+          <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-5">
+            <div class="flex items-center gap-5">
+              <span class="absolute left-3 h-3 w-3 rounded-full border-2 border-[#E88B45] bg-[#151614] md:left-[21px]"></span>
+              <span class="font-mono text-xs text-[#E88B45]">04 / PRESENT</span>
+              <span class="font-display text-2xl font-bold text-[#D8C6A3] sm:text-3xl">
+                THE BUILDING
+              </span>
+            </div>
+            <span class="font-mono text-[9px] tracking-widest text-[#E88B45] group-open:hidden">OPEN RECORD +</span>
+            <span class="hidden font-mono text-[9px] tracking-widest text-[#E88B45] group-open:block">CLOSE RECORD −</span>
+          </summary>
+
+          <div class="mt-6 border-l border-[#C66A32]/40 pl-5 sm:ml-5 sm:pl-8">
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#E88B45]">PERSONNEL RECORD · 004</p>
+            <h4 class="mt-3 text-xl font-bold text-[#D8C6A3]">IDEAS STARTED BECOMING PROJECTS.</h4>
+            <p class="mt-4 max-w-2xl text-sm leading-8 text-[#D8C6A3]/65">
+              Along the way, I started building applications of my own,
+              working with different technologies and learning from
+              the challenges that come with creating something real.
+              I'm continuing to develop these skills alongside my degree.
+            </p>
+            <span class="mt-5 inline-block border border-[#C66A32]/40 px-3 py-2 font-mono text-[9px] tracking-widest text-[#E88B45]">
+              RECORD IN PROGRESS
+            </span>
+          </div>
+        </details>
+
+      </div>
+
+      <!-- FOOTER STATUS -->
+      <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#C66A32]/20 pt-6">
+        <p class="font-mono text-[9px] tracking-widest text-[#D8C6A3]/40">
+          CHRONOS ARCHIVE · PERSONNEL DIVISION
+        </p>
+        <p class="font-mono text-[9px] tracking-widest text-[#E88B45]">
+          TIMELINE STABLE · OBSERVATION CONTINUES
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- =================================================
+       SCENE 04 · THE FINAL ACT
+  ================================================== -->
+  <div class="theater-finale relative isolate overflow-hidden px-5 py-32 text-center sm:px-8 md:py-40">
+
+    <div class="finale-light" aria-hidden="true"></div>
+    <div class="finale-ring finale-ring-one" aria-hidden="true"></div>
+    <div class="finale-ring finale-ring-two" aria-hidden="true"></div>
+
+    <div class="theater-reveal relative z-10 mx-auto max-w-4xl">
+
+      <p class="font-mono text-[10px] tracking-[0.35em] text-[#D9A653]">
+        ACT IV · THE STORY CONTINUES
+      </p>
+
+      <h3 class="mt-8 font-display text-5xl font-bold leading-[1.05] sm:text-6xl md:text-8xl">
+        THIS IS NOT
+        <span class="block text-[#D9A653]">THE FINAL ACT.</span>
+      </h3>
+
+      <p class="mx-auto mt-8 max-w-2xl text-base leading-8 text-[#E8DDC8]/65 sm:text-lg">
+        I don't want to limit myself to one area of technology.
+        There's always something new to learn, another problem
+        to solve and another idea worth exploring.
+      </p>
+
+      <div class="mx-auto mt-12 flex max-w-xl flex-col items-center gap-5">
+        <span class="font-mono text-[9px] tracking-[0.25em] text-[#D9A653]/60">
+          THE PERSONNEL RECORD REMAINS OPEN
+        </span>
+
+        <a
+          href="#skills"
+          class="theater-next group inline-flex items-center gap-5 border border-[#D9A653]/60 px-8 py-5 font-mono text-[10px] tracking-[0.2em] text-[#E8DDC8] transition duration-500 hover:border-[#D9A653] hover:bg-[#D9A653] hover:text-[#17130F]"
+        >
+          <span>PROCEED TO THE NEXT ACT</span>
+          <span class="text-lg transition-transform duration-300 group-hover:translate-x-2">→</span>
+        </a>
+      </div>
+
+      <div class="mt-20 border-t border-[#D9A653]/20 pt-6 font-mono text-[9px] tracking-[0.2em] text-[#D9A653]/45">
+        CHRONOS · END OF PERSONNEL CHRONICLE · NEXT FILE: SKILLS
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+
+
+
+  <!-- ============================================ -->
+  <!-- CHAPTER 02: SKILLS & TECHNOLOGIES            -->
+  <!-- ============================================ -->
+
+  <section
+    id="skills"
+    class="relative min-h-screen overflow-hidden bg-[#211B14] px-6 py-24 text-[#D8CCB3] md:px-16 md:py-32"
+  >
+
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.06]"
+      style="background-image: linear-gradient(#D9A653 1px, transparent 1px), linear-gradient(90deg, #D9A653 1px, transparent 1px); background-size: 65px 65px;"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl">
+
+      <!-- Header -->
+      <div class="flex flex-wrap justify-between gap-3 border-b border-[#D9A653]/30 pb-5 font-mono text-[10px] tracking-widest text-[#D9A653] sm:text-xs">
+
+        <span>CHRONOS · TECHNICAL RECORDS</span>
+        <span>CHAPTER 02 · SKILLS</span>
+        <span>RECORD UPDATED</span>
+
+      </div>
+
+      <!-- Introduction -->
+      <div class="grid gap-10 py-16 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+
+        <div>
+
+          <p class="mb-5 font-mono text-xs tracking-[0.2em] text-[#D9A653] sm:text-sm">
+            WHAT I WORK WITH
+          </p>
+
+          <h2 class="font-display text-5xl font-bold leading-[1.05] sm:text-6xl md:text-8xl">
+            SKILLS &
+            <span class="block text-[#D9A653]">TOOLS.</span>
+          </h2>
+
+        </div>
+
+        <div class="border-l-2 border-[#D9A653] pl-5 sm:pl-6">
+
+          <p class="font-mono text-xs tracking-widest text-[#D9A653]">
+            TECHNICAL OVERVIEW
+          </p>
+
+          <p class="mt-4 text-base leading-7 text-[#D8CCB3]/75 sm:text-lg sm:leading-8">
+            Here's a look at the programming languages,
+            technologies and tools I've learned and used
+            while working on different projects.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- Scanner Panel -->
+      <div class="mb-10 border border-[#D9A653]/40 bg-[#17130F] p-5 sm:p-8">
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-[#D9A653]/70 sm:text-xs">
+              TECHNICAL SKILL REPORT
+            </p>
+
+            <h3 class="mt-2 font-display text-xl font-bold sm:text-2xl">
+              AREAS OF EXPERIENCE
+            </h3>
+          </div>
+
+          <span class="border border-[#D9A653]/40 px-3 py-2 font-mono text-[10px] text-[#D9A653] sm:text-xs">
+            ● CURRENT RECORD
+          </span>
+
+        </div>
+
+        <div class="mt-8 grid gap-6 sm:grid-cols-3">
+
+          <div class="border-t border-[#D9A653]/30 pt-4">
+            <p class="font-mono text-[10px] text-[#D8CCB3]/45">
+              MAIN INTEREST
+            </p>
+            <p class="mt-2 font-display text-xl font-bold text-[#D9A653] sm:text-2xl">
+              SOFTWARE
+            </p>
+            <p class="mt-1 text-xs text-[#D8CCB3]/50">
+              Programming and development
+            </p>
+          </div>
+
+          <div class="border-t border-[#D9A653]/30 pt-4">
+            <p class="font-mono text-[10px] text-[#D8CCB3]/45">
+              DEVELOPMENT
+            </p>
+            <p class="mt-2 font-display text-xl font-bold text-[#D9A653] sm:text-2xl">
+              WEB APPS
+            </p>
+            <p class="mt-1 text-xs text-[#D8CCB3]/50">
+              Frontend and backend
+            </p>
+          </div>
+
+          <div class="border-t border-[#D9A653]/30 pt-4">
+            <p class="font-mono text-[10px] text-[#D8CCB3]/45">
+              CURRENT FOCUS
+            </p>
+            <p class="mt-2 font-display text-xl font-bold text-[#D9A653] sm:text-2xl">
+              LEARNING
+            </p>
+            <p class="mt-1 text-xs text-[#D8CCB3]/50">
+              Improving through projects
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Skill Categories -->
+      <div class="grid gap-5 sm:grid-cols-2">
+
+        <!-- Programming -->
+        <article class="group border border-[#D9A653]/25 bg-[#17130F] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A653]/70 hover:bg-[#292117] sm:p-8">
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-xs text-[#D9A653]">01 · LANGUAGES</span>
+            <span class="font-mono text-xs text-[#D8CCB3]/35">CODE</span>
+          </div>
+
+          <h3 class="mt-6 font-display text-2xl font-bold sm:text-3xl">
+            PROGRAMMING
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-[#D8CCB3]/55">
+            Languages I've learned for writing programs
+            and solving coding problems.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-2">
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python · Basics</span>
+          </div>
+
+        </article>
+
+        <!-- Web Development -->
+        <article class="group border border-[#D9A653]/25 bg-[#17130F] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A653]/70 hover:bg-[#292117] sm:p-8">
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-xs text-[#D9A653]">02 · WEB</span>
+            <span class="font-mono text-xs text-[#D8CCB3]/35">INTERFACE</span>
+          </div>
+
+          <h3 class="mt-6 font-display text-2xl font-bold sm:text-3xl">
+            WEB DEVELOPMENT
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-[#D8CCB3]/55">
+            Technologies I use to create websites and
+            interactive web applications.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-2">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Angular</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Bootstrap</span>
+          </div>
+
+        </article>
+
+        <!-- Backend -->
+        <article class="group border border-[#D9A653]/25 bg-[#17130F] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A653]/70 hover:bg-[#292117] sm:p-8">
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-xs text-[#D9A653]">03 · BACKEND</span>
+            <span class="font-mono text-xs text-[#D8CCB3]/35">DATA</span>
+          </div>
+
+          <h3 class="mt-6 font-display text-2xl font-bold sm:text-3xl">
+            BACKEND & DATABASES
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-[#D8CCB3]/55">
+            Tools and technologies I've used to work with
+            application logic, data and server-side features.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-2">
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">REST APIs</span>
+          </div>
+
+        </article>
+
+        <!-- Tools -->
+        <article class="group border border-[#D9A653]/25 bg-[#17130F] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A653]/70 hover:bg-[#292117] sm:p-8">
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-xs text-[#D9A653]">04 · WORKFLOW</span>
+            <span class="font-mono text-xs text-[#D8CCB3]/35">TOOLS</span>
+          </div>
+
+          <h3 class="mt-6 font-display text-2xl font-bold sm:text-3xl">
+            TOOLS & CONCEPTS
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-[#D8CCB3]/55">
+            Tools and programming concepts I use while
+            developing and managing projects.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-2">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">OOP</span>
+            <span class="skill-tag">SDLC</span>
+          </div>
+
+        </article>
+
+      </div>
+
+      <!-- Closing Note -->
+      <div class="mt-12 border border-[#D9A653]/40 bg-[#17130F] p-6 sm:p-10">
+
+        <p class="font-mono text-[10px] tracking-[0.2em] text-[#D9A653] sm:text-xs">
+          A NOTE FROM THE ARCHIVE
+        </p>
+
+        <h3 class="mt-6 max-w-3xl font-display text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
+          LEARNING DOESN'T
+          <span class="text-[#D9A653]">STOP HERE.</span>
+        </h3>
+
+        <p class="mt-5 max-w-2xl text-sm leading-7 text-[#D8CCB3]/65 sm:text-base sm:leading-8">
+          These are the technologies I've worked with so far.
+          I enjoy using what I learn to solve problems,
+          experiment with new ideas and build useful applications.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-[#D9A653]/25 pt-6">
+
+          <span class="font-mono text-[10px] tracking-widest text-[#D9A653]/70 sm:text-xs">
+            NEXT · MY PROJECTS
+          </span>
+
+          <a
+            href="#projects"
+            class="group inline-flex min-h-12 items-center gap-5 bg-[#D9A653] px-5 py-3 font-mono text-xs font-bold tracking-wider text-[#211B14] transition hover:bg-[#E9D5AC]"
+          >
+            SEE WHAT I'VE BUILT
+            <span class="transition-transform duration-300 group-hover:translate-x-2">↗</span>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+<!-- CHAPTER 03: CREATION ARCHIVE -->
+
+<!-- CHAPTER 03: TVA CREATION ARCHIVE -->
+
+<section id="projects" class="archive-section relative overflow-hidden border-t border-[#D7A65C]/20 px-5 py-24 sm:px-8 lg:px-16 lg:py-32">
+
+  <!-- Background atmosphere -->
+  <div class="archive-orbit archive-orbit-one"></div>
+  <div class="archive-orbit archive-orbit-two"></div>
+  <div class="archive-crosshair archive-crosshair-one">+</div>
+  <div class="archive-crosshair archive-crosshair-two">+</div>
+  <div class="archive-grid-bg"></div>
+  <div class="archive-ambient"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl">
+
+    <!-- ARCHIVE HEADER -->
+    <div class="archive-heading mb-16">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <p class="font-mono text-[10px] tracking-[0.35em] text-[#D7A65C] sm:text-xs">
+          TVA // DEPARTMENT OF CREATION
+        </p>
+
+        <div class="flex items-center gap-2 font-mono text-[10px] text-[#BDB5A8]">
+          <span class="archive-live-dot"></span>
+          ARCHIVE SYSTEM ONLINE
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div>
+          <p class="mb-4 font-mono text-xs tracking-[0.25em] text-[#BDB5A8]">
+            CHAPTER 03 / PERSONNEL CREATIONS
+          </p>
+
+          <h2 class="archive-title font-display text-4xl font-bold leading-[1.05] tracking-tight text-[#E9E1D2] sm:text-6xl lg:text-7xl">
+            THE CREATION
+            <span class="block text-[#D7A65C]">ARCHIVE<span class="archive-blink">_</span></span>
+          </h2>
+
+          <p class="mt-6 max-w-xl text-sm leading-7 text-[#BDB5A8] sm:text-base">
+            Ideas become experiments. Experiments become projects.
+            These are some of the things I've designed, developed and learned from.
+          </p>
+        </div>
+
+        <!-- Archive status -->
+        <div class="archive-status min-w-52 border border-[#D7A65C]/25 bg-[#171712]/80 p-5">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="font-mono text-[10px] tracking-widest text-[#BDB5A8]">DATABASE STATUS</span>
+            <span class="text-[#D7A65C]">◈</span>
+          </div>
+
+          <p class="font-display text-4xl font-bold text-[#E9E1D2]">
+            04<span class="ml-2 text-sm font-normal text-[#D7A65C]">FILES</span>
+          </p>
+
+          <div class="mt-4 h-[2px] overflow-hidden bg-[#D7A65C]/15">
+            <div class="archive-progress"></div>
+          </div>
+
+          <p class="mt-3 font-mono text-[9px] tracking-widest text-[#BDB5A8]">
+            PERSONNEL ACCESS // GRANTED
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARCHIVE FILES -->
+    <div class="archive-grid">
+
+      <!-- FILE 001: PETIORA -->
+      <article class="archive-card group">
+
+        <div class="archive-card-top">
+          <span class="archive-file-number">RECORD // 001</span>
+          <span class="archive-classification">AI · ANIMAL WELFARE</span>
+        </div>
+
+        <!-- PROJECT IMAGE -->
+        <div class="archive-project-preview">
+          <img
+            src="images/petiora-ai.png"
+            alt="Petiora AI website preview"
+            class="archive-project-image"
+          />
+          <div class="archive-preview-overlay">
+            <span>PROJECT PREVIEW</span>
+            <span>RECORD 001</span>
+          </div>
+        </div>
+
+        <div class="archive-card-content">
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-3xl font-bold text-[#E9E1D2]">
+              PETIORA<span class="text-[#D7A65C]">.AI</span>
+            </h3>
+            <span class="archive-mini-status">ACTIVE</span>
+          </div>
+
+          <p class="archive-description">
+            An animal welfare platform designed to make it easier to discover
+            rescue support, adoption opportunities and useful resources for
+            pets and stray animals.
+          </p>
+
+          <div class="archive-divider"></div>
+
+          <p class="archive-label">DEVELOPMENT RECORD</p>
+
+          <ul class="archive-list">
+            <li>AI-powered rescue chatbot</li>
+            <li>Animal image analysis</li>
+            <li>Adoption and donation features</li>
+            <li>GreenPaws section</li>
+          </ul>
+
+          <div class="archive-tech">
+            <span>Angular</span>
+            <span>Spring Boot</span>
+            <span>REST APIs</span>
+            <span>AI Integration</span>
+          </div>
+        </div>
+
+        <div class="archive-card-footer">
+          <span>FINAL YEAR PROJECT</span>
+          <a href="https://petiora.vercel.app" target="_blank" rel="noopener noreferrer">
+            INSPECT PROJECT <span>↗</span>
+          </a>
+        </div>
+
+        <div class="archive-scan"></div>
+        <span class="archive-corner archive-corner-tl"></span>
+        <span class="archive-corner archive-corner-tr"></span>
+        <span class="archive-corner archive-corner-bl"></span>
+        <span class="archive-corner archive-corner-br"></span>
+      </article>
+
+      <!-- FILE 002: AQUASHIELD -->
+      <article class="archive-card group">
+
+        <div class="archive-card-top">
+          <span class="archive-file-number">RECORD // 002</span>
+          <span class="archive-classification">ENVIRONMENT</span>
+        </div>
+
+        <!-- PROJECT IMAGE -->
+        <div class="archive-project-preview">
+          <img
+            src="images/aquashield.png"
+            alt="AquaShield website preview"
+            class="archive-project-image"
+          />
+          <div class="archive-preview-overlay">
+            <span>PROJECT PREVIEW</span>
+            <span>RECORD 002</span>
+          </div>
+        </div>
+
+        <div class="archive-card-content">
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-3xl font-bold text-[#E9E1D2]">
+              AQUASHIELD<span class="text-[#D7A65C]">.</span>
+            </h3>
+            <span class="archive-mini-status">PROTOTYPE</span>
+          </div>
+
+          <p class="archive-description">
+            An environmental action hub focused on water pollution.
+            It brings reporting, learning and practical action tools
+            together in one place.
+          </p>
+
+          <div class="archive-divider"></div>
+
+          <p class="archive-label">DEVELOPMENT RECORD</p>
+
+          <ul class="archive-list">
+            <li>Water pollution incident reports</li>
+            <li>Environmental action planner</li>
+            <li>Learning resources and quizzes</li>
+            <li>User profile and authentication prototype</li>
+          </ul>
+
+          <div class="archive-tech">
+            <span>Angular</span>
+            <span>TypeScript</span>
+            <span>Tailwind CSS</span>
+            <span>Supabase</span>
+          </div>
+        </div>
+
+        <div class="archive-card-footer">
+          <span>COLLEGE PROJECT</span>
+          <span class="archive-locked">RECORD ON FILE</span>
+        </div>
+
+        <div class="archive-scan"></div>
+        <span class="archive-corner archive-corner-tl"></span>
+        <span class="archive-corner archive-corner-tr"></span>
+        <span class="archive-corner archive-corner-bl"></span>
+        <span class="archive-corner archive-corner-br"></span>
+      </article>
+
+      <!-- FILE 003: ALT//YOU -->
+      <article class="archive-card group">
+
+        <div class="archive-card-top">
+          <span class="archive-file-number">RECORD // 003</span>
+          <span class="archive-classification">INTERACTIVE WEB</span>
+        </div>
+
+        <!-- PROJECT IMAGE -->
+        <div class="archive-project-preview">
+          <img
+            src="images/alt-you.png"
+            alt="ALT YOU website preview"
+            class="archive-project-image"
+          />
+          <div class="archive-preview-overlay">
+            <span>PROJECT PREVIEW</span>
+            <span>RECORD 003</span>
+          </div>
+        </div>
+
+        <div class="archive-card-content">
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-3xl font-bold text-[#E9E1D2]">
+              ALT<span class="text-[#D7A65C]">//</span>YOU
+            </h3>
+            <span class="archive-mini-status">EXPERIMENT</span>
+          </div>
+
+          <p class="archive-description">
+            An interactive quiz experience that explores your digital
+            identity and imagines what your internet doppelgänger
+            might look like.
+          </p>
+
+          <div class="archive-divider"></div>
+
+          <p class="archive-label">DEVELOPMENT RECORD</p>
+
+          <ul class="archive-list">
+            <li>Interactive question-based experience</li>
+            <li>Animated result-loading screen</li>
+            <li>Personalised result presentation</li>
+            <li>Browser-based result storage concept</li>
+          </ul>
+
+          <div class="archive-tech">
+            <span>Angular</span>
+            <span>TypeScript</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+        </div>
+
+        <div class="archive-card-footer">
+          <span>PERSONAL PROJECT</span>
+          <span class="archive-locked">RECORD ON FILE</span>
+        </div>
+
+        <div class="archive-scan"></div>
+        <span class="archive-corner archive-corner-tl"></span>
+        <span class="archive-corner archive-corner-tr"></span>
+        <span class="archive-corner archive-corner-bl"></span>
+        <span class="archive-corner archive-corner-br"></span>
+      </article>
+
+      <!-- FILE 004: CATALYST CHESS -->
+      <article class="archive-card group">
+
+        <div class="archive-card-top">
+          <span class="archive-file-number">RECORD // 004</span>
+          <span class="archive-classification">GAME DEVELOPMENT</span>
+        </div>
+
+        <!-- PROJECT IMAGE -->
+        <div class="archive-project-preview relative flex min-h-[220px] items-center justify-center overflow-hidden border border-[#D7A65C]/30 bg-[#10100D]">
+
+  <!-- Background details -->
+  <div class="absolute inset-0 opacity-20"
+       style="background-image: linear-gradient(#D7A65C22 1px, transparent 1px), linear-gradient(90deg, #D7A65C22 1px, transparent 1px); background-size: 35px 35px;">
+  </div>
+
+  <div class="absolute h-40 w-40 rounded-full border border-[#D7A65C]/20"></div>
+  <div class="absolute h-32 w-32 rounded-full border border-dashed border-[#D7A65C]/30"></div>
+
+  <!-- Logo -->
+  <div class="relative z-10 flex flex-col items-center text-center">
+    <span class="text-7xl leading-none text-[#D7A65C]"
+          style="text-shadow: 0 0 25px #D7A65C88;">
+      ♞
+    </span>
+
+    <h3 class="mt-4 font-serif text-2xl tracking-[0.25em] text-[#E9E1D2]">
+      CATALYST
+    </h3>
+
+    <p class="mt-1 text-xs tracking-[0.5em] text-[#D7A65C]">
+      CHESS
+    </p>
+
+    <span class="mt-3 text-[9px] tracking-[0.3em] text-[#D8CCB3]/50">
+      THINK · PLAN · WIN
+    </span>
+  </div>
+
+  <!-- Archive labels -->
+  <div class="absolute left-4 top-4 text-[9px] tracking-[0.2em] text-[#D7A65C]/70">
+    PROJECT IDENTITY
+  </div>
+
+  <div class="absolute bottom-4 right-4 text-[9px] tracking-[0.2em] text-[#D7A65C]/70">
+    RECORD 004
+  </div>
+</div>
+
+        <div class="archive-card-content">
+          <div class="flex items-center gap-3">
+            <h3 class="font-display text-3xl font-bold text-[#E9E1D2]">
+              CATALYST CHESS<span class="text-[#D7A65C]">.</span>
+            </h3>
+            <span class="archive-mini-status">DEVELOPMENT</span>
+          </div>
+
+          <p class="archive-description">
+            A browser-based chess application built to explore game
+            logic, user interactions and the rules behind one of
+            the world's most strategic board games.
+          </p>
+
+          <div class="archive-divider"></div>
+
+          <p class="archive-label">DEVELOPMENT RECORD</p>
+
+          <ul class="archive-list">
+            <li>Interactive chessboard</li>
+            <li>Chess piece movement logic</li>
+            <li>Check detection</li>
+            <li>Checkmate detection</li>
+          </ul>
+
+          <div class="archive-tech">
+            <span>Angular</span>
+            <span>TypeScript</span>
+            <span>Game Logic</span>
+            <span>CSS</span>
+          </div>
+        </div>
+
+        <div class="archive-card-footer">
+          <span>PERSONAL PROJECT</span>
+          <span class="archive-locked">RECORD ON FILE</span>
+        </div>
+
+        <div class="archive-scan"></div>
+        <span class="archive-corner archive-corner-tl"></span>
+        <span class="archive-corner archive-corner-tr"></span>
+        <span class="archive-corner archive-corner-bl"></span>
+        <span class="archive-corner archive-corner-br"></span>
+      </article>
+
+    </div>
+
+    <!-- ARCHIVE END -->
+    <div class="archive-ending mt-20">
+      <div class="archive-ending-line"></div>
+
+      <p class="mb-4 font-mono text-[10px] tracking-[0.35em] text-[#D7A65C]">
+        END OF CURRENT RECORDS
+      </p>
+
+      <h3 class="font-display text-2xl font-bold text-[#E9E1D2] sm:text-4xl">
+        NOT EVERY IDEA HAS BEEN DISCOVERED.
+      </h3>
+
+      <p class="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#BDB5A8]">
+        This archive is still growing. New ideas, new experiments
+        and new things to build are always in progress.
+      </p>
+
+      <div class="mt-8 inline-flex items-center gap-3 border border-[#D7A65C]/30 px-5 py-3 font-mono text-[10px] tracking-widest text-[#D7A65C]">
+        <span class="archive-live-dot"></span>
+        NEXT RECORD: UNWRITTEN
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CHAPTER 04: FIELD RECORDS -->
+
+<!-- CHAPTER 04: FIELD RECORDS -->
+<section id="experience" class="relative overflow-hidden border-t border-[#D7A65C]/20 px-5 py-24 sm:px-8 lg:px-16 lg:py-32">
+
+  <div class="mx-auto max-w-7xl">
+
+    <!-- HEADING -->
+    <div class="mb-16">
+      <p class="mb-4 font-mono text-xs tracking-[0.3em] text-[#D7A65C]">
+        CHAPTER 04 / PROFESSIONAL EXPERIENCE
+      </p>
+
+      <h2 class="font-display text-4xl font-bold text-[#E9E1D2] sm:text-5xl lg:text-6xl">
+        FIELD <span class="text-[#D7A65C]">RECORDS.</span>
+      </h2>
+
+      <p class="mt-5 max-w-xl text-sm leading-7 text-[#BDB5A8] sm:text-base">
+        Learning doesn't happen only in classrooms. Here's a look at
+        my professional experience and the opportunities that helped
+        me understand how software development works in practice.
+      </p>
+    </div>
+
+    <!-- EXPERIENCE RECORD -->
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+
+      <!-- LEFT: PERSONNEL FILE -->
+      <div class="relative border border-[#D7A65C]/25 bg-[#171712] p-7 sm:p-9">
+
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs tracking-widest text-[#D7A65C]">
+            PERSONNEL FILE 001
+          </span>
+          <span class="h-2 w-2 animate-pulse rounded-full bg-[#D7A65C]"></span>
+        </div>
+
+        <div class="my-10 flex h-24 w-24 items-center justify-center border border-[#D7A65C]/40 bg-[#D7A65C]/5">
+          <span class="font-display text-4xl text-[#D7A65C]">AB</span>
+        </div>
+
+        <p class="font-mono text-[10px] tracking-[0.25em] text-[#BDB5A8]">
+          ORGANISATION
+        </p>
+
+        <h3 class="mt-3 font-display text-3xl font-bold text-[#E9E1D2]">
+          Artisan Bazar
+        </h3>
+
+        <p class="mt-3 text-sm text-[#BDB5A8]">
+          Full Stack Development Internship
+        </p>
+
+        <div class="my-8 border-t border-[#D7A65C]/20"></div>
+
+        <div class="space-y-5">
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-[#D7A65C]">DURATION</p>
+            <p class="mt-2 text-sm text-[#E9E1D2]">June – July 2025</p>
+          </div>
+
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-[#D7A65C]">ROLE</p>
+            <p class="mt-2 text-sm text-[#E9E1D2]">Full Stack Development Intern</p>
+          </div>
+
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-[#D7A65C]">RECORD STATUS</p>
+            <p class="mt-2 text-sm text-[#D7A65C]">COMPLETED</p>
+          </div>
+        </div>
+
+        <div class="mt-10 border-t border-[#D7A65C]/20 pt-5">
+          <p class="font-mono text-[9px] tracking-[0.25em] text-[#BDB5A8]/50">
+            ARCHIVE REFERENCE
+          </p>
+          <p class="mt-2 font-mono text-xs text-[#D7A65C]">
+            AB / INTERN / 2025
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPERIENCE DETAILS -->
+      <div class="flex flex-col justify-center">
+
+        <!-- EXPERIENCE SUMMARY -->
+        <div class="mb-8">
+          <p class="font-mono text-xs tracking-[0.2em] text-[#D7A65C]">
+            EXPERIENCE SUMMARY
+          </p>
+
+          <h3 class="mt-4 font-display text-2xl font-semibold text-[#E9E1D2] sm:text-3xl">
+            My first step into professional software development.
+          </h3>
+
+          <p class="mt-5 text-sm leading-8 text-[#BDB5A8] sm:text-base">
+            During my internship at Artisan Bazar, I got the opportunity
+            to explore full-stack development in a professional setting.
+            It helped me connect what I had learned through coursework
+            with the process of developing software.
+          </p>
+        </div>
+
+        <!-- WEBSITE IMAGE / FIELD EVIDENCE -->
+        <div class="group relative mb-10 overflow-hidden border border-[#D7A65C]/30 bg-[#171712]">
+
+          <div class="flex items-center justify-between border-b border-[#D7A65C]/20 px-4 py-3">
+            <div class="flex gap-2">
+              <span class="h-2 w-2 rounded-full bg-[#D7A65C]/60"></span>
+              <span class="h-2 w-2 rounded-full bg-[#D7A65C]/40"></span>
+              <span class="h-2 w-2 rounded-full bg-[#D7A65C]/20"></span>
+            </div>
+
+            <span class="font-mono text-[9px] tracking-widest text-[#BDB5A8]/60">
+              FIELD EVIDENCE // 001
+            </span>
+          </div>
+
+          <div class="relative overflow-hidden">
+            <img
+              src="images/artisan-bazar.png"
+              alt="Artisan Bazar website screenshot"
+              class="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-105 sm:h-72"
+            />
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0C]/80 via-transparent to-transparent"></div>
+
+            <div class="absolute bottom-4 left-5">
+              <p class="font-mono text-[9px] tracking-[0.25em] text-[#D7A65C]">
+                WEBSITE ARCHIVE
+              </p>
+              <p class="mt-1 text-sm font-semibold text-[#E9E1D2]">
+                Artisan Bazar — Website Interface
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 border-t border-[#D7A65C]/20 px-4 py-3">
+            <span class="font-mono text-[9px] tracking-widest text-[#BDB5A8]/50">
+              DIGITAL EXPERIENCE
+            </span>
+            <span class="font-mono text-[9px] text-[#D7A65C]">
+              IMAGE 001
+            </span>
+          </div>
+        </div>
+
+        <!-- LEARNING POINTS -->
+        <div class="space-y-0">
+
+          <div class="flex gap-5 border-t border-[#D7A65C]/20 py-6">
+            <span class="font-mono text-sm text-[#D7A65C]">01</span>
+            <div>
+              <h4 class="font-semibold text-[#E9E1D2]">Full Stack Development</h4>
+              <p class="mt-2 text-sm leading-7 text-[#BDB5A8]">
+                Explored how frontend and backend parts of an application
+                work together.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 border-t border-[#D7A65C]/20 py-6">
+            <span class="font-mono text-sm text-[#D7A65C]">02</span>
+            <div>
+              <h4 class="font-semibold text-[#E9E1D2]">Practical Learning</h4>
+              <p class="mt-2 text-sm leading-7 text-[#BDB5A8]">
+                Gained exposure to applying technical concepts while
+                working on development tasks.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 border-y border-[#D7A65C]/20 py-6">
+            <span class="font-mono text-sm text-[#D7A65C]">03</span>
+            <div>
+              <h4 class="font-semibold text-[#E9E1D2]">Professional Environment</h4>
+              <p class="mt-2 text-sm leading-7 text-[#BDB5A8]">
+                Learned more about working with development workflows
+                and approaching technical problems.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CLOSING STATEMENT -->
+    <div class="mt-16 flex flex-col gap-4 border border-[#D7A65C]/20 bg-[#171712] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.25em] text-[#D7A65C]">
+          LESSON FROM THIS CHAPTER
+        </p>
+        <p class="mt-3 font-display text-xl text-[#E9E1D2] sm:text-2xl">
+          Every experience adds something to the journey.
+        </p>
+      </div>
+
+      <span class="font-mono text-xs text-[#BDB5A8]">
+        RECORD 001 / CLOSED
+      </span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CHAPTER 05: BEYOND THE CLASSROOM -->
+<section id="exploration" class="relative overflow-hidden border-t border-[#D7A65C]/20 px-5 py-24 sm:px-8 lg:px-16 lg:py-32">
+
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Heading -->
+    <div class="mb-16">
+      <p class="mb-4 font-mono text-xs tracking-[0.3em] text-[#D7A65C]">
+        CHAPTER 05 / PERSONAL EXPLORATION
+      </p>
+
+      <h2 class="font-display text-4xl font-bold text-[#E9E1D2] sm:text-5xl lg:text-6xl">
+        BEYOND THE
+        <span class="block text-[#D7A65C]">CLASSROOM.</span>
+      </h2>
+
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-[#BDB5A8] sm:text-base">
+        Technology keeps changing, and there's always something new to
+        discover. I enjoy exploring ideas, experimenting with technology
+        and learning things that take me beyond what I already know.
+      </p>
+    </div>
+
+    <!-- Main feature -->
+    <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+
+      <div class="relative overflow-hidden border border-[#D7A65C]/25 bg-[#171712] p-7 sm:p-10">
+
+        <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-[#D7A65C]/10"></div>
+        <div class="absolute -right-8 -top-8 h-48 w-48 rounded-full border border-[#D7A65C]/10"></div>
+
+        <div class="relative">
+          <p class="font-mono text-xs tracking-[0.25em] text-[#D7A65C]">
+            CURRENT MINDSET
+          </p>
+
+          <h3 class="mt-8 max-w-lg font-display text-3xl font-semibold leading-tight text-[#E9E1D2] sm:text-4xl">
+            Stay curious.
+            <span class="text-[#D7A65C]">Keep experimenting.</span>
+            Never stop learning.
+          </h3>
+
+          <p class="mt-6 max-w-lg text-sm leading-8 text-[#BDB5A8]">
+            I like understanding how things work, trying different approaches
+            and turning interesting ideas into something people can actually
+            interact with. Not every experiment becomes a finished project,
+            but every attempt teaches me something.
+          </p>
+
+          <div class="mt-10 flex items-center gap-3">
+            <span class="h-px w-12 bg-[#D7A65C]"></span>
+            <span class="font-mono text-[10px] tracking-widest text-[#D7A65C]">
+              ALWAYS IN PROGRESS
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interests -->
+      <div class="border border-[#D7A65C]/25 bg-[#171712] p-7 sm:p-9">
+        <p class="font-mono text-xs tracking-[0.25em] text-[#D7A65C]">
+          THINGS THAT INTEREST ME
+        </p>
+
+        <div class="mt-8 space-y-0">
+
+          <div class="border-b border-[#D7A65C]/15 py-5">
+            <div class="flex items-center justify-between gap-4">
+              <h4 class="font-display text-xl text-[#E9E1D2]">Artificial Intelligence</h4>
+              <span class="text-[#D7A65C]">01</span>
+            </div>
+            <p class="mt-2 text-sm leading-6 text-[#BDB5A8]">
+              Exploring how AI can make applications more useful and interactive.
+            </p>
+          </div>
+
+          <div class="border-b border-[#D7A65C]/15 py-5">
+            <div class="flex items-center justify-between gap-4">
+              <h4 class="font-display text-xl text-[#E9E1D2]">Creative Development</h4>
+              <span class="text-[#D7A65C]">02</span>
+            </div>
+            <p class="mt-2 text-sm leading-6 text-[#BDB5A8]">
+              Building web experiences that combine thoughtful design and functionality.
+            </p>
+          </div>
+
+          <div class="border-b border-[#D7A65C]/15 py-5">
+            <div class="flex items-center justify-between gap-4">
+              <h4 class="font-display text-xl text-[#E9E1D2]">Human–Computer Interaction</h4>
+              <span class="text-[#D7A65C]">03</span>
+            </div>
+            <p class="mt-2 text-sm leading-6 text-[#BDB5A8]">
+              Exploring better ways for people to interact with technology.
+            </p>
+          </div>
+
+          <div class="py-5">
+            <div class="flex items-center justify-between gap-4">
+              <h4 class="font-display text-xl text-[#E9E1D2]">Problem Solving</h4>
+              <span class="text-[#D7A65C]">04</span>
+            </div>
+            <p class="mt-2 text-sm leading-6 text-[#BDB5A8]">
+              Breaking complex problems into smaller, manageable steps.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Future direction -->
+    <div class="mt-6 border border-[#D7A65C]/25 bg-[#171712] p-7 sm:p-10">
+
+      <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs tracking-[0.25em] text-[#D7A65C]">
+            LOOKING AHEAD
+          </p>
+
+          <h3 class="mt-4 font-display text-2xl font-semibold text-[#E9E1D2] sm:text-3xl">
+            There's still so much left to explore.
+          </h3>
+
+          <p class="mt-4 text-sm leading-7 text-[#BDB5A8]">
+            My goal is to keep growing as a developer, strengthen my
+            understanding of software engineering and build applications
+            that are useful, thoughtful and technically interesting.
+          </p>
+        </div>
+
+        <div class="shrink-0 border border-[#D7A65C]/30 px-7 py-6 text-center">
+          <p class="font-mono text-[10px] tracking-widest text-[#BDB5A8]">
+            NEXT CHAPTER
+          </p>
+          <p class="mt-3 font-display text-2xl text-[#D7A65C]">
+            UNKNOWN
+          </p>
+          <p class="mt-2 font-mono text-[10px] text-[#BDB5A8]">
+            STILL BEING WRITTEN
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CHAPTER 06: THE SACRED TIMELINE -->
+
+<!-- CHAPTER 06: THE TEMPORAL ARCHIVE -->
+<section
+  id="timeline"
+  class="relative isolate overflow-hidden border-t border-[#D7A65C]/20 bg-[#11110F] px-5 py-24 sm:px-8 lg:px-16 lg:py-32"
+>
+  <!-- ATMOSPHERE -->
+  <div class="archive-grain pointer-events-none absolute inset-0"></div>
+  <div class="pointer-events-none absolute left-1/2 top-[42%] -z-10 h-[650px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D7A65C]/[0.045] blur-[100px]"></div>
+
+  <div class="mx-auto max-w-7xl">
+
+    <!-- INTRODUCTION -->
+    <div class="mb-16 text-center sm:mb-24">
+      <div class="mb-6 flex items-center justify-center gap-3">
+        <span class="h-px w-10 bg-[#D7A65C]/50"></span>
+        <p class="font-mono text-[10px] tracking-[0.35em] text-[#D7A65C]">
+          TVA // TEMPORAL RECORDS DIVISION
+        </p>
+        <span class="h-px w-10 bg-[#D7A65C]/50"></span>
+      </div>
+
+      <h2 class="font-display text-4xl font-bold tracking-tight text-[#E9E1D2] sm:text-6xl lg:text-7xl">
+        THE ARCHIVE
+        <span class="block text-[#D7A65C]">OF ME.</span>
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-xl text-sm leading-8 text-[#BDB5A8] sm:text-base">
+        A collection of experiences, experiments and decisions
+        that shaped the person behind the code.
+      </p>
+    </div>
+
+    <!-- ARCHIVE INTERFACE -->
+    <div class="relative overflow-hidden border border-[#D7A65C]/25 bg-[#171510] shadow-[0_30px_100px_rgba(0,0,0,0.35)]">
+
+      <!-- TOP BAR -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#D7A65C]/20 bg-[#211B14] px-5 py-4 sm:px-8">
+        <div class="flex items-center gap-3">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D7A65C] opacity-50"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#D7A65C]"></span>
+          </span>
+          <span class="font-mono text-[10px] tracking-[0.2em] text-[#D7A65C]">
+            ARCHIVE SYSTEM // ONLINE
+          </span>
+        </div>
+
+        <span class="font-mono text-[9px] tracking-[0.2em] text-[#8D8374]">
+          SUBJECT FILE: 001-A
+        </span>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
+
+        <!-- LEFT: MECHANICAL ARCHIVE -->
+        <div class="relative flex min-h-[470px] items-center justify-center overflow-hidden border-b border-[#D7A65C]/15 px-5 py-12 sm:min-h-[600px] lg:border-b-0 lg:border-r lg:px-10">
+
+          <!-- Background rings -->
+          <div class="archive-orbit-glow pointer-events-none absolute h-[390px] w-[390px] rounded-full border border-[#D7A65C]/10 sm:h-[490px] sm:w-[490px]"></div>
+          <div class="archive-orbit-glow archive-orbit-glow--inner pointer-events-none absolute h-[320px] w-[320px] rounded-full border border-dashed border-[#D7A65C]/20 sm:h-[410px] sm:w-[410px]"></div>
+
+          <!-- Mechanical center -->
+          <div class="archive-core absolute left-1/2 top-1/2 z-0 flex h-40 w-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full sm:h-52 sm:w-52">
+
+            <div class="archive-core-ring absolute inset-0 rounded-full border border-[#D7A65C]/50"></div>
+            <div class="archive-core-ring archive-core-ring--two absolute inset-3 rounded-full border border-dashed border-[#D7A65C]/40"></div>
+            <div class="archive-core-ring archive-core-ring--three absolute inset-7 rounded-full border border-[#D7A65C]/25"></div>
+
+            <div class="relative flex h-20 w-20 flex-col items-center justify-center rounded-full border border-[#D7A65C]/40 bg-[#211B14] shadow-[0_0_45px_rgba(215,166,92,0.15)] sm:h-28 sm:w-28">
+              <span class="font-display text-3xl text-[#D7A65C] sm:text-4xl">A</span>
+              <span class="mt-1 font-mono text-[7px] tracking-[0.25em] text-[#BDB5A8]">SUBJECT 001</span>
+            </div>
+
+            <!-- Small mechanical marks -->
+            <span class="absolute left-1/2 top-[-8px] h-4 w-px -translate-x-1/2 bg-[#D7A65C]"></span>
+            <span class="absolute bottom-[-8px] left-1/2 h-4 w-px -translate-x-1/2 bg-[#D7A65C]"></span>
+            <span class="absolute left-[-8px] top-1/2 h-px w-4 -translate-y-1/2 bg-[#D7A65C]"></span>
+            <span class="absolute right-[-8px] top-1/2 h-px w-4 -translate-y-1/2 bg-[#D7A65C]"></span>
+          </div>
+
+          <!-- Orbiting record selectors -->
+          <div class="archive-orbit relative z-10 h-[390px] w-full max-w-[490px] sm:h-[490px]">
+
+            @for (record of archiveRecords; track record.id) {
+              <button
+                type="button"
+                class="archive-node group"
+                [class.archive-node--origin]="record.id === 'origin'"
+                [class.archive-node--foundation]="record.id === 'foundation'"
+                [class.archive-node--experiments]="record.id === 'experiments'"
+                [class.archive-node--field]="record.id === 'field'"
+                [class.archive-node--active]="record.id === 'active'"
+                [class.archive-node--future]="record.id === 'future'"
+                [class.is-active]="activeArchiveRecord === record.id"
+                [attr.aria-pressed]="activeArchiveRecord === record.id"
+                (click)="selectArchiveRecord(record.id)"
+              >
+                <span class="archive-node-icon">
+                  @if (record.id === 'future') {
+                    <span>?</span>
+                  } @else if (record.id === 'active') {
+                    <span>✦</span>
+                  } @else if (record.id === 'field') {
+                    <span>↗</span>
+                  } @else if (record.id === 'experiments') {
+                    <span>⌘</span>
+                  } @else if (record.id === 'foundation') {
+                    <span>⌁</span>
+                  } @else {
+                    <span>⌖</span>
+                  }
+                </span>
+
+                <span class="archive-node-number">{{ record.number }}</span>
+                <span class="archive-node-label">{{ record.short }}</span>
+              </button>
+            }
+
+          </div>
+
+          <!-- Orbit label -->
+          <div class="pointer-events-none absolute bottom-5 left-0 right-0 text-center">
+            <p class="font-mono text-[8px] tracking-[0.3em] text-[#776B59]">
+              SELECT A RECORD TO ACCESS ITS CONTENTS
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT: RECORD DETAILS -->
+        <div class="relative flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
+
+          <div class="mb-10 flex items-center justify-between gap-4">
+            <span class="font-mono text-[9px] tracking-[0.25em] text-[#8D8374]">
+              SELECTED RECORD
+            </span>
+
+            <span class="border border-[#D7A65C]/30 px-3 py-2 font-mono text-[9px] tracking-widest text-[#D7A65C]">
+              {{ activeArchiveEntry.status }}
+            </span>
+          </div>
+
+          <!-- Animated record content -->
+          <div class="archive-record-content" aria-live="polite" aria-atomic="true">
+
+            <p class="font-mono text-xs tracking-[0.3em] text-[#D7A65C]">
+              {{ activeArchiveEntry.number }} / {{ activeArchiveEntry.category }}
+            </p>
+
+            <h3 class="mt-5 font-display text-4xl font-bold leading-tight text-[#E9E1D2] sm:text-5xl">
+              {{ activeArchiveEntry.title }}
+            </h3>
+
+            <div class="my-7 flex items-center gap-3">
+              <span class="h-px w-12 bg-[#D7A65C]"></span>
+              <span class="h-1 w-1 rounded-full bg-[#D7A65C]"></span>
+              <span class="font-mono text-[9px] tracking-[0.2em] text-[#8D8374]">
+                {{ activeArchiveEntry.subtitle }}
+              </span>
+            </div>
+
+            <p class="max-w-lg text-sm leading-8 text-[#BDB5A8] sm:text-base">
+              {{ activeArchiveEntry.description }}
+            </p>
+
+            <div class="mt-9 space-y-4">
+              @for (detail of activeArchiveEntry.details; track $index) {
+                <div class="flex items-start gap-3">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D7A65C]"></span>
+                  <p class="text-sm leading-7 text-[#D8CCB3]">{{ detail }}</p>
+                </div>
+              }
+            </div>
+
+            <div class="mt-10 border-t border-[#D7A65C]/20 pt-6">
+              <p class="font-mono text-[9px] tracking-[0.2em] text-[#8D8374]">
+                RECORD CLASSIFICATION
+              </p>
+              <p class="mt-3 font-mono text-xs tracking-wider text-[#D7A65C]">
+                {{ activeArchiveEntry.classification }}
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Record navigation -->
+          <div class="mt-12 flex items-center justify-between border-t border-[#D7A65C]/20 pt-6">
+            <span class="font-mono text-[9px] tracking-widest text-[#776B59]">
+              {{ activeArchiveEntry.number }} OF 06 RECORDS
+            </span>
+
+            <div class="flex gap-2">
+              <button
+                type="button"
+                aria-label="Previous archive record"
+                (click)="changeArchiveRecord(-1)"
+                class="flex h-10 w-10 items-center justify-center border border-[#D7A65C]/30 text-[#D7A65C] transition hover:bg-[#D7A65C] hover:text-[#171510]"
+              >
+                ←
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next archive record"
+                (click)="changeArchiveRecord(1)"
+                class="flex h-10 w-10 items-center justify-center border border-[#D7A65C]/30 text-[#D7A65C] transition hover:bg-[#D7A65C] hover:text-[#171510]"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#D7A65C]/20 bg-[#211B14] px-5 py-4 sm:px-8">
+        <span class="font-mono text-[9px] tracking-[0.2em] text-[#8D8374]">
+          SUBJECT: AKSHEETI
+        </span>
+        <span class="font-mono text-[9px] tracking-[0.2em] text-[#D7A65C]">
+          ARCHIVE STATUS: {{ activeArchiveEntry.footerStatus }}
+        </span>
+      </div>
+
+    </div>
+
+    <!-- CLOSING LINE -->
+    <div class="mt-20 text-center sm:mt-28">
+      <p class="font-mono text-[9px] tracking-[0.35em] text-[#8D8374]">
+        END OF AVAILABLE RECORDS
+      </p>
+
+      <h3 class="mx-auto mt-6 max-w-3xl font-display text-3xl leading-relaxed text-[#E9E1D2] sm:text-5xl">
+        Some stories are still being written.
+        <span class="text-[#D7A65C]">Mine is one of them.</span>
+      </h3>
+
+      <p class="mt-6 text-sm text-[#8D8374]">
+        And the next record? That's still up to me.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHAPTER 07: THE ANOMALY -->
+<section id="anomaly" class="relative isolate overflow-hidden border-t border-[#D7A65C]/20 bg-[#0D0E0C] px-5 py-28 sm:px-8 lg:px-16 lg:py-36">
+
+  <!-- Background atmosphere -->
+  <div class="pointer-events-none absolute inset-0 -z-10 opacity-30"
+       style="background-image: linear-gradient(rgba(215,166,92,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(215,166,92,0.06) 1px, transparent 1px); background-size: 55px 55px;">
+  </div>
+
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Investigation header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-y border-[#D7A65C]/25 py-4">
+      <span class="font-mono text-[10px] tracking-[0.25em] text-[#D7A65C]">
+        TVA / SPECIAL INVESTIGATION
+      </span>
+      <span class="font-mono text-[10px] tracking-widest text-[#BDB5A8]">
+        CASE NO. 007-A
+      </span>
+    </div>
+
+    <!-- Warning -->
+    <div class="py-20 text-center sm:py-28">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center border border-[#D7A65C]/40 bg-[#D7A65C]/5">
+        <span class="font-mono text-3xl text-[#D7A65C]">!</span>
+      </div>
+
+      <p class="mt-7 font-mono text-xs tracking-[0.35em] text-[#D7A65C]">
+        UNEXPECTED FINDING
+      </p>
+
+      <h2 class="mt-6 font-display text-4xl font-bold leading-tight text-[#E9E1D2] sm:text-6xl lg:text-7xl">
+        SOMETHING
+        <span class="block text-[#D7A65C]">DOESN'T ADD UP.</span>
+      </h2>
+
+      <p class="mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#BDB5A8] sm:text-base">
+        The investigation was supposed to reveal one person's skills,
+        experience and work. Instead, it uncovered a pattern:
+        every new experience leads to another idea, another experiment
+        and another possibility.
+      </p>
+    </div>
+
+    <!-- Investigation screen -->
+    <div class="relative border border-[#D7A65C]/30 bg-[#171712]">
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7A65C]/20 px-5 py-4 sm:px-8">
+        <span class="font-mono text-[10px] tracking-[0.2em] text-[#D7A65C]">
+          TIMELINE ANALYSIS
+        </span>
+        <span class="font-mono text-[10px] text-[#BDB5A8]">
+          SUBJECT: AKSHEETI
+        </span>
+      </div>
+
+      <div class="grid gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
+
+        <!-- Branching timeline illustration -->
+        <div class="relative flex min-h-[300px] items-center justify-center overflow-hidden border border-[#D7A65C]/10 bg-[#10110F] p-5 sm:min-h-[360px]">
+
+          <svg viewBox="0 0 500 330" class="w-full max-w-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Main timeline -->
+            <path d="M40 165 H460" stroke="#6F5B39" stroke-width="2" stroke-dasharray="5 7"/>
+
+            <!-- Branches -->
+            <path d="M160 165 C220 165 210 65 285 65 H440" stroke="#D7A65C" stroke-width="2"/>
+            <path d="M245 165 C300 165 300 265 365 265 H440" stroke="#D7A65C" stroke-width="2"/>
+            <path d="M330 165 C360 165 360 110 405 110" stroke="#D7A65C" stroke-width="1.5" stroke-dasharray="4 5"/>
+
+            <!-- Timeline nodes -->
+            <circle cx="70" cy="165" r="7" fill="#D7A65C"/>
+            <circle cx="160" cy="165" r="7" fill="#D7A65C"/>
+            <circle cx="245" cy="165" r="9" fill="#D7A65C"/>
+            <circle cx="330" cy="165" r="7" fill="#D7A65C"/>
+
+            <!-- Branch nodes -->
+            <circle cx="285" cy="65" r="6" fill="#D7A65C"/>
+            <circle cx="365" cy="265" r="6" fill="#D7A65C"/>
+            <circle cx="405" cy="110" r="5" fill="#D7A65C"/>
+
+            <!-- Glow -->
+            <circle cx="245" cy="165" r="24" stroke="#D7A65C" stroke-opacity=".35"/>
+            <circle cx="245" cy="165" r="36" stroke="#D7A65C" stroke-opacity=".12"/>
+
+            <!-- Labels -->
+            <g fill="#BDB5A8" font-family="monospace" font-size="10">
+              <text x="42" y="195">BEGINNING</text>
+              <text x="205" y="135">PRESENT</text>
+              <text x="300" y="48">NEW SKILLS</text>
+              <text x="367" y="290">NEW IDEAS</text>
+              <text x="405" y="94">NEW BUILDS</text>
+            </g>
+
+            <g fill="#D7A65C" font-family="monospace" font-size="9">
+              <text x="40" y="140">01</text>
+              <text x="150" y="140">02</text>
+              <text x="238" y="125">03</text>
+            </g>
+          </svg>
+
+          <div class="absolute bottom-4 left-4 font-mono text-[9px] tracking-widest text-[#D7A65C]/70">
+            VISUAL REPRESENTATION / NOT TO SCALE
+          </div>
+        </div>
+
+        <!-- Analysis -->
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.25em] text-[#D7A65C]">
+            WHAT THE INVESTIGATION FOUND
+          </p>
+
+          <h3 class="mt-5 font-display text-3xl font-semibold leading-tight text-[#E9E1D2] sm:text-4xl">
+            One journey.
+            <span class="text-[#D7A65C]">Many possibilities.</span>
+          </h3>
+
+          <p class="mt-5 text-sm leading-8 text-[#BDB5A8]">
+            AKSHEETI has explored programming, built applications,
+            worked with different technologies and continued learning
+            along the way.
+          </p>
+
+          <p class="mt-4 text-sm leading-8 text-[#BDB5A8]">
+            There is no single finished version of this journey.
+            Every project brings new lessons, and every lesson opens
+            the door to something different.
+          </p>
+
+          <div class="mt-8 space-y-4 border-t border-[#D7A65C]/20 pt-6">
+
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm text-[#BDB5A8]">Interest in learning</span>
+              <span class="font-mono text-xs text-[#D7A65C]">ONGOING</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm text-[#BDB5A8]">Projects and experiments</span>
+              <span class="font-mono text-xs text-[#D7A65C]">GROWING</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm text-[#BDB5A8]">Future possibilities</span>
+              <span class="font-mono text-xs text-[#D7A65C]">OPEN</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Decision panel -->
+      <div class="border-t border-[#D7A65C]/25 bg-[#201C14] p-7 sm:p-10">
+
+        <p class="font-mono text-[10px] tracking-[0.3em] text-[#D7A65C]">
+          FINAL INVESTIGATION REPORT
+        </p>
+
+        <div class="mt-7 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+
+          <div>
+            <h3 class="font-display text-3xl font-bold text-[#E9E1D2] sm:text-4xl">
+              DO NOT PRUNE.
+            </h3>
+
+            <p class="mt-4 max-w-2xl text-sm leading-8 text-[#BDB5A8]">
+              This timeline is still developing. There is more to learn,
+              more to build and more to discover. The investigation
+              should continue.
+            </p>
+          </div>
+
+          <div class="rotate-[-5deg] border-2 border-[#D7A65C]/70 px-6 py-4 text-center">
+            <p class="font-mono text-xs font-bold tracking-[0.2em] text-[#D7A65C]">
+              APPROVED
+            </p>
+            <p class="mt-2 font-mono text-[9px] tracking-widest text-[#D7A65C]/80">
+              CONTINUE OBSERVATION
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Closing reveal -->
+    <div class="mx-auto mt-24 max-w-3xl text-center">
+      <p class="font-mono text-[10px] tracking-[0.3em] text-[#D7A65C]">
+        CASE STATUS: STILL DEVELOPING
+      </p>
+
+      <h3 class="mt-7 font-display text-3xl leading-tight text-[#E9E1D2] sm:text-5xl">
+        You came to investigate a timeline.
+        <span class="text-[#D7A65C]">You discovered a story.</span>
+      </h3>
+
+      <p class="mt-7 text-sm leading-8 text-[#BDB5A8]">
+        And the most interesting part?
+        It hasn't happened yet.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CHRONOS FOOTER -->
+<footer class="border-t border-[#D7A65C]/20 bg-[#0D0E0C] px-5 py-8 sm:px-8 lg:px-16">
+
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 sm:flex-row">
+
+    <a href="#top" class="font-display text-xl font-bold tracking-wider text-[#E9E1D2]">
+      CHRONOS<span class="text-[#D7A65C]">.</span>
+    </a>
+
+    <p class="text-center font-mono text-[9px] tracking-widest text-[#BDB5A8]">
+      DESIGNED TO EXPLORE. BUILT TO EVOLVE.
+    </p>
+
+    <a href="#top" class="font-mono text-[10px] tracking-widest text-[#D7A65C] transition hover:text-[#E9C17F]">
+      BACK TO TOP ↑
+    </a>
+
+  </div>
+
+  <div class="mx-auto mt-7 max-w-7xl border-t border-[#D7A65C]/10 pt-5 text-center">
+    <p class="font-mono text-[9px] tracking-widest text-[#777166]">
+      © 2026 AKSHEETI · ALL TIMELINES RESERVED
+    </p>
+  </div>
+
+
+<!-- MISS MINUTES : TVA GUIDE -->
+<div class="miss-minutes-widget" [class.miss-open]="missMinutesOpen">
+
+  <!-- FLOATING CHARACTER -->
+  <div class="miss-character-wrap">
+
+    <div class="miss-speech-bubble">
+      <span class="miss-bubble-label">MISS MINUTES SAYS</span>
+      {{ missMinutesMessage }}
+    </div>
+
+    <button
+      type="button"
+      class="miss-character"
+      (click)="toggleMissMinutes()"
+      [attr.aria-expanded]="missMinutesOpen"
+      aria-label="Open Miss Minutes TVA guide"
+    >
+      <span class="miss-character-aura"></span>
+
+      <span class="miss-clock-body">
+        <span class="miss-clock-face">
+
+          <span class="miss-clock-number miss-n12">12</span>
+          <span class="miss-clock-number miss-n3">3</span>
+          <span class="miss-clock-number miss-n6">6</span>
+          <span class="miss-clock-number miss-n9">9</span>
+
+          <span class="miss-eye miss-eye-left">
+            <span></span>
+          </span>
+          <span class="miss-eye miss-eye-right">
+            <span></span>
+          </span>
+
+          <span class="miss-clock-mouth"></span>
+
+          <span class="miss-clock-hand miss-hand-hour"></span>
+          <span class="miss-clock-hand miss-hand-minute"></span>
+          <span class="miss-clock-center"></span>
+        </span>
+      </span>
+
+      <span class="miss-character-shadow"></span>
+    </button>
+
+    <span class="miss-character-caption">MISS MINUTES</span>
+  </div>
+
+  <!-- TVA TERMINAL -->
+  @if (missMinutesOpen) {
+    <div class="miss-terminal">
+
+      <div class="miss-terminal-top">
+        <div class="flex items-center gap-3">
+          <div class="miss-terminal-icon">M</div>
+          <div>
+            <p class="font-mono text-[10px] tracking-[0.2em] text-[#D7A65C]">
+              TVA ASSISTANCE
+            </p>
+            <p class="mt-1 text-xs text-[#E9E1D2]">
+              Miss Minutes is here!
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="miss-close"
+          (click)="toggleMissMinutes()"
+          aria-label="Close Miss Minutes terminal"
+        >×</button>
+      </div>
+
+      <div class="miss-terminal-body">
+
+        <div class="miss-terminal-status">
+          <span class="miss-status-dot"></span>
+          TEMPORAL GUIDE CONNECTED
+        </div>
+
+        <p class="mt-5 font-display text-2xl text-[#E9E1D2]">
+          Well, hello there!
+        </p>
+
+        <p class="mt-3 text-sm leading-7 text-[#BDB5A8]">
+          Getting a little lost in the timeline? Don't worry.
+          I can help you find your way around this rather interesting
+          portfolio.
+        </p>
+
+        <p class="mt-6 font-mono text-[9px] tracking-[0.2em] text-[#D7A65C]">
+          WHERE WOULD YOU LIKE TO GO?
+        </p>
+
+        <div class="mt-3 space-y-2">
+
+          <button
+            type="button"
+            class="miss-terminal-link"
+            (click)="missMinutesNavigate('timeline', 'Ah, the archive! Quite an interesting collection, if I do say so myself.')"
+          >
+            <span>01</span>
+            <span>Explore the personal archive</span>
+            <span>↗</span>
+          </button>
+
+          <button
+            type="button"
+            class="miss-terminal-link"
+            (click)="missMinutesNavigate('projects', 'Ooh! The experiments! This is where things get interesting.')"
+          >
+            <span>02</span>
+            <span>Take a look at the projects</span>
+            <span>↗</span>
+          </button>
+
+          <button
+            type="button"
+            class="miss-terminal-link"
+            (click)="missMinutesNavigate('contact', 'Thinking of getting in touch? Well, I certainly approve of that decision!')"
+          >
+            <span>03</span>
+            <span>Contact the subject</span>
+            <span>↗</span>
+          </button>
+
+        </div>
+
+        <div class="miss-terminal-footer">
+          <span>TVA FORM 001-A</span>
+          <span>PLEASE ENJOY YOUR STAY</span>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- CHAPTER 07: TVA COMMUNICATION TERMINAL -->
+<section id="contact" class="relative isolate overflow-hidden border-t border-[#D7A65C]/20 bg-[#100F0C] px-5 py-28 sm:px-8 lg:px-16 lg:py-36">
+
+  <!-- ATMOSPHERE -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D7A65C]/10"></div>
+    <div class="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D7A65C]/10"></div>
+    <div class="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D7A65C]/10"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(215,166,92,0.09),transparent_65%)]"></div>
+  </div>
+
+  <div class="mx-auto max-w-6xl">
+
+    <!-- HEADER -->
+    <div class="mb-16 text-center">
+      <p class="mb-5 text-xs tracking-[0.45em] text-[#D7A65C]">
+        TVA // COMMUNICATION DEPARTMENT
+      </p>
+
+      <h2 class="text-4xl font-semibold tracking-tight text-[#E9E1D2] sm:text-6xl lg:text-7xl">
+        THE NEXT MOVE
+        <span class="block font-serif italic text-[#D7A65C]">is yours.</span>
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#D8CCB3]/65 sm:text-base">
+        Every interesting story begins with a conversation.
+        Have a project, an idea, or an opportunity? Let's make something happen.
+      </p>
+    </div>
+
+    <!-- TERMINAL -->
+    <div class="relative mx-auto max-w-5xl border border-[#D7A65C]/30 bg-[#17140F]/90 shadow-[0_0_80px_rgba(215,166,92,0.08)]">
+
+      <!-- TOP BAR -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7A65C]/20 px-5 py-4 sm:px-8">
+        <div class="flex items-center gap-3">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-[#D7A65C]"></span>
+          <span class="text-[10px] tracking-[0.3em] text-[#D7A65C]">SECURE CHANNEL</span>
+        </div>
+        <span class="text-[10px] tracking-[0.2em] text-[#D8CCB3]/40">CHANNEL 001 // ACTIVE</span>
+      </div>
+
+      <div class="grid gap-12 p-6 sm:p-10 lg:grid-cols-[1fr_0.8fr] lg:gap-16 lg:p-14">
+
+        <!-- LEFT: MESSAGE -->
+        <div class="flex flex-col justify-center">
+          <p class="mb-4 text-xs tracking-[0.3em] text-[#D7A65C]/70">
+            TRANSMISSION RECEIVED
+          </p>
+
+          <h3 class="text-3xl font-semibold leading-tight text-[#E9E1D2] sm:text-4xl">
+            Well, look who made it
+            <span class="font-serif italic text-[#D7A65C]">this far.</span>
+          </h3>
+
+          <p class="mt-6 max-w-md text-sm leading-7 text-[#D8CCB3]/65">
+            I'm AKSHEETI — a computer engineering student who enjoys building
+            things, exploring ideas and figuring out how technology can make
+            something ordinary feel extraordinary.
+          </p>
+
+          <p class="mt-4 max-w-md text-sm leading-7 text-[#D8CCB3]/65">
+            If you've got an interesting opportunity, a project worth exploring,
+            or simply want to talk tech, I'd like to hear from you.
+          </p>
+
+          <div class="mt-9">
+            <a
+              href="mailto:YOUR_EMAIL@example.com?subject=Hello%20AKSHEETI"
+              class="group inline-flex items-center gap-4 border border-[#D7A65C]/60 bg-[#D7A65C] px-7 py-4 text-xs font-bold tracking-[0.2em] text-[#17130F] transition duration-300 hover:bg-[#E9E1D2] hover:shadow-[0_0_30px_rgba(215,166,92,0.25)]"
+            >
+              INITIATE TRANSMISSION
+              <span class="text-lg transition-transform duration-300 group-hover:translate-x-2">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: CONTACT CHANNELS -->
+        <div class="flex flex-col justify-center border-t border-[#D7A65C]/20 pt-9 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+
+          <p class="mb-6 text-xs tracking-[0.3em] text-[#D7A65C]">
+            AVAILABLE CHANNELS
+          </p>
+
+          <a href="AKSHEETIingole18@gmail.com"
+             class="group flex items-center justify-between border-b border-[#D7A65C]/15 py-5 transition hover:pl-3">
+            <div>
+              <p class="text-[10px] tracking-[0.2em] text-[#D8CCB3]/40">01 // EMAIL</p>
+              <p class="mt-2 text-sm text-[#E9E1D2]">Send a message</p>
+            </div>
+            <span class="text-xl text-[#D7A65C] transition-transform group-hover:translate-x-2">↗</span>
+          </a>
+
+          <a href="https://github.com/Aakanksha-cs" target="_blank" rel="noopener noreferrer"
+             class="group flex items-center justify-between border-b border-[#D7A65C]/15 py-5 transition hover:pl-3">
+            <div>
+              <p class="text-[10px] tracking-[0.2em] text-[#D8CCB3]/40">02 // GITHUB</p>
+              <p class="mt-2 text-sm text-[#E9E1D2]">Explore my work</p>
+            </div>
+            <span class="text-xl text-[#D7A65C] transition-transform group-hover:translate-x-2">↗</span>
+          </a>
+
+          <a href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener noreferrer"
+             class="group flex items-center justify-between border-b border-[#D7A65C]/15 py-5 transition hover:pl-3">
+            <div>
+              <p class="text-[10px] tracking-[0.2em] text-[#D8CCB3]/40">03 // LINKEDIN</p>
+              <p class="mt-2 text-sm text-[#E9E1D2]">Connect professionally</p>
+            </div>
+            <span class="text-xl text-[#D7A65C] transition-transform group-hover:translate-x-2">↗</span>
+          </a>
+
+          <div class="mt-8 flex items-center gap-3">
+            <span class="h-px flex-1 bg-[#D7A65C]/20"></span>
+            <span class="text-[9px] tracking-[0.25em] text-[#D8CCB3]/35">END OF TRANSMISSION</span>
+            <span class="h-px flex-1 bg-[#D7A65C]/20"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER STRIP -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#D7A65C]/20 px-5 py-4 sm:px-8">
+        <span class="text-[9px] tracking-[0.2em] text-[#D8CCB3]/35">CHRONOS PERSONNEL FILE // 001</span>
+        <span class="text-[9px] tracking-[0.2em] text-[#D7A65C]/70">YOUR STORY IS STILL UNWRITTEN</span>
+      </div>
+    </div>
+
+    <!-- CLOSING -->
+    <p class="mt-12 text-center font-serif text-lg italic text-[#D8CCB3]/45">
+      "See you in another timeline."
+    </p>
+
+  </div>
+</section>
+
+</footer>
+
 </main>
-
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
-
-<router-outlet />
+<app-ticky></app-ticky>
